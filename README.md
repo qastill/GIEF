@@ -4,14 +4,24 @@ Situs belajar untuk pelatihan Green Industrial Estate Framework (GIEF) bagi peng
 
 ## Isi situs
 
+Alur belajar 4 langkah, satu layar per tampilan:
+
+| Langkah | Isi |
+|---|---|
+| 1. Pre-test | 14 soal (2 per modul), diklasifikasi per modul, aspek GIEF, dan jenis soal (Konsep, Aturan, Terapan). Tiap soal punya petunjuk dan pembahasan. Hasil menunjukkan modul yang perlu diutamakan |
+| 2. Modul 1-7 | 7 slide per modul: Kenali, Aturan (tertaut ke PDF), Konsep, Lakukan, Studi kasus, Latihan hitung, Kuis. Ada laci "Bacaan" berisi dokumen terkait |
+| 3. Cek kawasan | 17 butir di 4 aspek, satu butir per layar dengan kartu nilai 3/2/1. Hasil: radar 4 aspek, skor indikatif, daftar prioritas yang menunjuk ke modul, tombol salin hasil |
+| 4. Post-test | Soal yang sama dengan pre-test, lalu dibandingkan |
+
+Halaman pendukung:
+
 | Halaman | Isi |
 |---|---|
-| Beranda | Peta kawasan interaktif, jalur belajar, tanya cepat, dokumen kunci, progres belajar |
-| Modul 1-7 | Materi, tujuan, aturan terkait (tertaut ke PDF asli), konsep inti, cara menilai, perbaikan, studi kasus, latihan hitung, kuis, dan daftar bacaan per modul |
-| Perpustakaan | 28 dokumen (peraturan, kerangka internasional, studi kasus) dengan ringkasan, filter, tombol Buka/Unduh, peta dokumen per modul, dan lini masa |
-| Tanya | Pertanyaan bebas atas isi seluruh dokumen. Hasil: FAQ terverifikasi, jawaban AI (jika aktif), dan kutipan per halaman dengan tautan ke halaman PDF |
-| Glosarium | Istilah penting dengan rujukan dokumen |
-| Tes, Cek kawasan, Rencana aksi, Jadwal | Tetap seperti versi sebelumnya |
+| Beranda | Ilustrasi peta kawasan beranimasi (titik 1-7 membuka modul), langkah belajar, tombol langkah berikutnya |
+| Pustaka | 28 dokumen dengan filter kategori, tombol Unduh/Buka/Tanya, dan tab Istilah |
+| Tanya | Tanya isi dokumen dalam bentuk obrolan: FAQ terverifikasi, jawaban AI (jika aktif), dan kutipan per halaman |
+
+Kode: `index.html` (kerangka), `assets/app.js` (logika), `assets/app.css`, `assets/modules.js` (isi modul, latihan, butir cek kawasan), `assets/tests.js` (bank soal), `assets/content.js` (FAQ, istilah), `assets/search.js` (pencarian). File asli `Platform Pembelajaran GIEF.html` dibiarkan apa adanya.
 
 Progres, skor tes, penilaian kawasan, dan riwayat pertanyaan hanya tersimpan di peramban pengguna (localStorage).
 

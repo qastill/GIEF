@@ -2,797 +2,103 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>GIEF: Platform Belajar Kawasan Industri Hijau</title>
-<meta name="claude:search" content="Platform pembelajaran interaktif Green Industrial Estate Framework (GIEF) untuk pengelola kawasan industri di Indonesia. Pengguna menjelajah peta kawasan, membaca ringkasan tujuh modul, membuka dan mengunduh 28 dokumen peraturan dan referensi, bertanya tentang isi dokumen dengan jawaban berkutipan, mencoba kalkulator PLTS atap, daur ulang air dan RTH, mengerjakan pre-test dan post-test, menilai kawasan sendiri, lalu menyusun rencana aksi. Tampilannya hijau hutan dengan aksen bata, seperti LMS atau e-learning kawasan industri hijau.">
+<meta name="description" content="Belajar Green Industrial Estate Framework langkah demi langkah: pre-test, 7 modul, cek kawasan, post-test, perpustakaan dokumen, dan tanya isi dokumen.">
+<meta name="theme-color" content="#0e4d3a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#fbfcfa,#0c1512);--p:light-dark(#ffffff,#13201b);--s:light-dark(#eef4f0,#18291f);--ink:light-dark(#14201b,#e6efe9);--mut:light-dark(#4d5e56,#a3b5ab);--g:light-dark(#0e4d3a,#5cc39a);--gd:#0e4d3a;--a:light-dark(#d1492a,#f0805f);--sl:light-dark(#2f5d6e,#8cc1d4);--ln:light-dark(#d6e2db,#2a3d33);--r:12px}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.12;margin:0 0 .5em;letter-spacing:-.015em}h1{font-size:clamp(32px,4.4vw,50px);font-weight:800}h2{font-size:clamp(24px,3vw,34px);font-weight:700}h3{font-size:19px;font-weight:700}
-p{margin:0 0 1em;max-width:68ch}a{color:var(--g)}
-button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
-.btn{min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--g);background:var(--g);color:light-dark(#fff,#0c1512);font-weight:700;cursor:pointer;transition:transform .15s}
-.btn:active{transform:translateY(1px)}.btn.o{background:transparent;color:var(--g)}
-:focus-visible{outline:3px solid var(--a);outline-offset:2px}
-.w{max-width:1240px;margin:0 auto;padding:0 20px}
-pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
-.note{font-size:13px;color:var(--mut)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
 </head>
 <body>
-
-<style>
-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
-header .w{display:flex;align-items:center;gap:16px;height:64px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;color:var(--ink);white-space:nowrap}
-.logo b{width:34px;height:34px;border-radius:9px;background:var(--gd);color:#fff;display:grid;place-items:center;font-size:14px}
-nav.top{display:flex;gap:4px;overflow-x:auto;margin-left:auto}
-nav.top a{flex:none;padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--mut);font-weight:600;font-size:14px;min-height:40px;display:flex;align-items:center}
-nav.top a.on{background:var(--s);color:var(--g)}
-@media(max-width:760px){header .w{height:auto;flex-wrap:wrap;padding-block:8px;gap:6px}nav.top{margin-left:0;width:100%}}
-</style>
-<header><div class="w">
-<a class="logo" href="#beranda"><b>GIEF</b><span>Kelas Kawasan Industri Hijau</span></a>
-<nav class="top" id="nav">
-<a href="#beranda">Beranda</a><a href="#modul">Modul</a><a href="#pustaka">Perpustakaan</a><a href="#tanya">Tanya</a><a href="#glosarium">Glosarium</a><a href="#tes">Tes</a><a href="#nilai">Cek kawasan</a><a href="#aksi">Rencana aksi</a><a href="#jadwal">Jadwal</a>
-</nav></div></header>
+<header class="top">
+  <a class="logo" href="#beranda" aria-label="Beranda GIEF"><b>GIEF</b><span>Kawasan Industri Hijau</span></a>
+  <nav id="nav" aria-label="Navigasi utama"></nav>
+</header>
 
 <main id="app">
 
 <!-- BERANDA -->
 <section class="view" id="v-beranda">
-<style>
-.hero{background:var(--gd);color:#eaf5ef}
-.hero .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:center;padding-block:40px}
-.hero h1{color:#fff}.hero p{color:#c9e2d6}
-.hero .btn{background:#fff;color:var(--gd);border-color:#fff}.hero .btn.o{background:transparent;color:#fff;border-color:#9fd2bb}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
-.mapbox{background:#0a3a2c;border-radius:16px;padding:10px;border:1px solid #1d6a51}
-.mapbox svg{width:100%;height:auto;display:block}
-.hs{cursor:pointer}.hs circle{transition:r .2s}.hs:hover circle.dot,.hs:focus circle.dot{r:17}
-.hs text{font:700 12px "Plus Jakarta Sans",sans-serif}
-.maptip{font-size:13px;color:#9fd2bb;margin:8px 4px 0}
-@media(max-width:860px){.hero .w{grid-template-columns:1fr}}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-bottom:1px solid var(--ln)}
-.stats div{padding:22px 20px;border-right:1px solid var(--ln)}.stats div:last-child{border:0}
-.stats b{display:block;font-size:34px;font-weight:800;color:var(--g);line-height:1}
-.stats span{font-size:14px;color:var(--mut)}
-@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(2){border-right:0}.stats div{border-bottom:1px solid var(--ln)}}
-.aspek{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding-block:36px}
-.aspek div{padding:18px;border-radius:var(--r);background:var(--s)}
-.aspek div:nth-child(1){background:var(--gd);color:#e6f3ec}.aspek div:nth-child(1) p{color:#c9e2d6}
-.aspek h3{margin-bottom:6px}.aspek p{font-size:14.5px;margin:0;color:var(--mut)}
-@media(max-width:860px){.aspek{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.aspek{grid-template-columns:1fr}}
-.prog{padding-bottom:40px}
-.prow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) 60px;gap:12px;align-items:center;padding:8px 0}
-.prow a{font-weight:600;text-decoration:none;color:var(--ink)}
-.bar{height:10px;border-radius:99px;background:var(--s);overflow:hidden}.bar i{display:block;height:100%;background:var(--g);border-radius:99px}
-.prow span{font-size:14px;color:var(--mut);text-align:right}
-@media(max-width:560px){.prow{grid-template-columns:minmax(0,1fr) 50px}.prow .bar{grid-column:1/-1;order:3}}
-</style>
-<div class="hero"><div class="w">
-<div>
-<h1>Kelas Kawasan Industri Hijau</h1>
-<p>Pelajari GIEF lewat 7 modul singkat, baca dan unduh peraturan aslinya, tanyakan isi dokumen, lalu cek kondisi kawasan Anda sendiri.</p>
-<div class="cta"><a class="btn" href="#tes" role="button">Mulai pre-test</a><a class="btn o" href="#modul" role="button">Lihat modul</a><a class="btn o" href="#tanya" role="button">Tanya dokumen</a></div>
-</div>
-<div class="mapbox">
-<svg viewBox="0 0 640 400" role="img" aria-label="Peta ilustrasi kawasan industri dengan titik tujuh modul">
-<rect width="640" height="400" rx="10" fill="#0d4635"/>
-<path d="M0 200H640M330 0V400" stroke="#3b5f53" stroke-width="22"/>
-<path d="M0 200H640M330 0V400" stroke="#e8f0eb" stroke-width="1.5" stroke-dasharray="10 9" opacity=".5"/>
-<g fill="#1f7a5a"><rect x="0" y="0" width="70" height="400"/><rect x="580" y="214" width="60" height="186"/><rect x="345" y="330" width="120" height="70"/></g>
-<g fill="#2d9a6f"><circle cx="22" cy="40" r="11"/><circle cx="46" cy="70" r="13"/><circle cx="24" cy="110" r="10"/><circle cx="48" cy="150" r="12"/><circle cx="26" cy="250" r="12"/><circle cx="48" cy="300" r="11"/><circle cx="24" cy="350" r="13"/><circle cx="600" cy="250" r="12"/><circle cx="620" cy="300" r="11"/><circle cx="600" cy="360" r="13"/><circle cx="370" cy="355" r="11"/><circle cx="400" cy="372" r="12"/><circle cx="440" cy="352" r="10"/></g>
-<g fill="#c9d5cf"><rect x="85" y="20" width="110" height="160" rx="4"/><rect x="205" y="20" width="110" height="75" rx="4"/><rect x="205" y="105" width="110" height="75" rx="4"/><rect x="345" y="20" width="130" height="160" rx="4"/><rect x="85" y="220" width="230" height="160" rx="4"/><rect x="345" y="220" width="120" height="95" rx="4"/></g>
-<g fill="#2f5d6e" opacity=".9"><rect x="95" y="30" width="90" height="60"/><rect x="355" y="30" width="110" height="70"/><rect x="95" y="230" width="210" height="60"/></g>
-<g stroke="#8cc1d4" stroke-width="1.2" opacity=".8"><path d="M95 45H185M95 60H185M95 75H185M355 47H465M355 64H465M355 82H465M95 248H305M95 266H305"/></g>
-<rect x="490" y="20" width="135" height="160" rx="6" fill="#e8f0eb"/>
-<text x="557" y="44" text-anchor="middle" fill="#0e4d3a" font-size="12" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Kantor pengelola</text>
-<g fill="#7ec8e3"><circle cx="520" cy="300" r="26"/></g>
-<rect x="485" y="230" width="85" height="40" rx="5" fill="#7ec8e3"/>
-<text x="527" y="342" text-anchor="middle" fill="#cde9f4" font-size="11" font-family="Plus Jakarta Sans,sans-serif">IPAL terpadu</text>
-<path d="M260 140C300 140 320 110 360 120" fill="none" stroke="#f0805f" stroke-width="2.5" stroke-dasharray="6 5"/>
-<path d="M200 250C260 200 330 270 380 260" fill="none" stroke="#f0805f" stroke-width="2.5" stroke-dasharray="6 5"/>
-<text x="300" y="196" text-anchor="middle" fill="#f6c3b3" font-size="11" font-family="Plus Jakarta Sans,sans-serif">pertukaran limbah dan uap</text>
-<g id="hs"></g>
-</svg>
-<p class="maptip">Klik angka di peta untuk buka modul.</p>
-</div>
-</div></div>
-<div class="w">
-<div class="stats"><div><b>7</b><span>modul inti</span></div><div><b id="hDocs">28</b><span>dokumen bisa diunduh</span></div><div><b id="hPages">3.169</b><span>halaman bisa ditanya</span></div><div><b>35</b><span>jam, 5 hari tatap muka</span></div></div>
-<style>
-.paths{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
-.paths a{display:flex;flex-direction:column;gap:4px;padding:18px;border-radius:var(--r);border:1px solid var(--ln);background:var(--p);text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}
-.paths a:hover{border-color:var(--g);transform:translateY(-2px)}
-.paths a span{font-size:13px;font-weight:800;color:var(--a)}.paths a b{font-size:18px}.paths a small{color:var(--mut);font-size:14px}
-@media(max-width:860px){.paths{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.paths{grid-template-columns:1fr}}
-.hask{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-top:14px;max-width:760px}
-.hask input{min-height:52px;padding:8px 16px;border-radius:12px;border:1px solid var(--ln);background:var(--p);font-size:17px}
-.keyd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
-.kd{display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:var(--r);background:var(--s);text-decoration:none;color:var(--ink)}
-.kd span{font-size:12.5px;font-weight:700;color:var(--a);text-transform:uppercase}.kd small{color:var(--mut);font-size:14px}
-@media(max-width:860px){.keyd{grid-template-columns:1fr}}
-</style>
-<h2 style="margin-top:36px">Mulai dari mana?</h2>
-<div class="paths">
-<a href="#modul"><span>1. Belajar</span><b>Ikuti 7 modul</b><small>Materi singkat, latihan hitung, dan kuis tiap modul.</small></a>
-<a href="#pustaka"><span>2. Baca sumbernya</span><b>Perpustakaan</b><small>Peraturan asli dan referensi internasional. Buka atau unduh.</small></a>
-<a href="#tanya"><span>3. Tanya</span><b>Tanya isi dokumen</b><small>Jawaban berkutipan, lengkap dengan nomor halaman.</small></a>
-<a href="#nilai"><span>4. Terapkan</span><b>Cek kawasan Anda</b><small>Nilai kondisi kawasan, lalu susun rencana aksi.</small></a>
-</div>
-<h2 style="margin-top:36px">Tanya cepat</h2>
-<form class="hask" id="homeAsk"><input id="homeQ" type="search" placeholder="Misalnya: siapa yang wajib menerapkan SMK3?" aria-label="Pertanyaan"><button class="btn" type="submit">Tanya</button></form>
-<h2 style="margin-top:36px">Dokumen kunci</h2>
-<div class="keyd" id="homeKey"></div>
-<h2 style="margin-top:36px">4 hal yang dinilai</h2>
-<div class="aspek">
-<div><h3>Manajemen kawasan</h3><p>Rencana induk, struktur organisasi, layanan tenan, pemantauan dan pelaporan.</p></div>
-<div><h3>Lingkungan</h3><p>Energi, air, limbah, emisi, bangunan hijau dan RTH.</p></div>
-<div><h3>Sosial</h3><p>K3, hak pekerja, keterlibatan masyarakat, inklusi.</p></div>
-<div><h3>Ekonomi</h3><p>Lapangan kerja, UMKM lokal, penghematan dari efisiensi sumber daya.</p></div>
-</div>
-<div class="prog"><h2>Progres belajar</h2><div id="progList"></div><p class="note">Progres hanya tersimpan di perangkat ini.</p></div>
-</div>
+  <div class="home">
+    <div class="home-l">
+      <span class="eyebrow">Pelatihan GIEF</span>
+      <h1>Kawasan industri hijau, <em>langkah demi langkah</em></h1>
+      <p class="lead">Ukur pemahaman, belajar, nilai kawasan Anda, lalu ukur lagi.</p>
+      <div class="cta"><a class="btn big" id="homeNext" href="#tes/pre"></a><a class="btn ghost" href="#tanya"><i data-i="chat"></i>Tanya dokumen</a></div>
+      <ol class="journey" id="journey"></ol>
+    </div>
+    <div class="home-r">
+      <div class="map" id="map"></div>
+      <div class="minis">
+        <a href="#modul"><i data-i="book"></i><b>7</b><span>modul</span></a>
+        <a href="#pustaka"><i data-i="folder"></i><b class="nDocs">28</b><span>dokumen</span></a>
+        <a href="#tanya"><i data-i="search"></i><b class="nPages">3.169</b><span>halaman bisa ditanya</span></a>
+      </div>
+    </div>
+  </div>
 </section>
 
-<!-- DAFTAR MODUL -->
+<!-- TES -->
+<section class="view" id="v-tes" hidden><div class="wrap" id="tesBox"></div></section>
+
+<!-- MODUL -->
 <section class="view" id="v-modul" hidden>
-<style>
-.mhead{padding-block:36px 8px}
-.mgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;padding-bottom:48px}
-.mc{grid-column:span 2;display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:var(--r);background:var(--p);border:1px solid var(--ln);text-decoration:none;color:var(--ink);transition:transform .2s,border-color .2s}
-.mc:hover{transform:translateY(-2px);border-color:var(--g)}
-.mc:nth-child(1){grid-column:span 4;background:var(--gd);color:#eaf5ef;border-color:var(--gd)}.mc:nth-child(1) p,.mc:nth-child(1) small{color:#c9e2d6}
-.mc:nth-child(2){grid-column:span 2;background:var(--s)}
-.mc:nth-child(7){grid-column:span 6}
-.mc .n{font-size:13px;font-weight:700;color:var(--a)}.mc:nth-child(1) .n{color:#f6b29d}
-.mc p{font-size:14.5px;color:var(--mut);margin:0}.mc small{color:var(--mut);margin-top:auto;padding-top:8px}
-@media(max-width:860px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.mc,.mc:nth-child(n){grid-column:span 1}.mc:nth-child(1),.mc:nth-child(7){grid-column:span 2}}
-@media(max-width:520px){.mgrid{grid-template-columns:1fr}.mc:nth-child(n){grid-column:span 1}}
-</style>
-<div class="w mhead"><h2>Daftar modul</h2><p>Pilih modul. Tiap modul ada materi singkat, latihan, dan kuis.</p></div>
-<div class="w mgrid" id="mgrid"></div>
+  <div class="wrap">
+    <div class="vhead"><div><span class="step-pill">Langkah 2 dari 4</span><h2>Pilih modul</h2></div><p class="sub">Tiap modul: 7 slide singkat, latihan, dan kuis.</p></div>
+    <div class="mtiles" id="mtiles"></div>
+  </div>
 </section>
 
 <!-- DETAIL MODUL -->
 <section class="view" id="v-detail" hidden>
-<style>
-.dtop{background:var(--s);border-bottom:1px solid var(--ln)}
-.dtop .w{padding-block:28px 18px}
-.dtop .n{color:var(--a);font-weight:700;font-size:14px}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:12px 0 2px}
-.chips button{flex:none;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--ln);background:var(--p);cursor:pointer;font-size:14px;font-weight:600;color:var(--mut)}
-.chips button.on{background:var(--g);border-color:var(--g);color:light-dark(#fff,#0c1512)}
-.dbody{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;padding-block:28px 56px}
-@media(max-width:900px){.dbody{grid-template-columns:1fr}}
-.pane h3{margin-top:1.2em}.pane ul{padding-left:20px;margin:0 0 1em}.pane li{margin-bottom:6px;max-width:68ch}
-.reg{display:grid;gap:8px;margin:0 0 1em}.reg div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:12px;padding:10px 14px;background:var(--s);border-radius:10px;font-size:15px}
-.reg b{color:var(--g)}@media(max-width:560px){.reg div{grid-template-columns:1fr;gap:2px}}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.two>div{padding:16px;border-radius:var(--r);border:1px solid var(--ln);background:var(--p)}
-.two>div:first-child{border-top:4px solid var(--g)}.two>div:last-child{border-top:4px solid var(--a)}
-@media(max-width:620px){.two{grid-template-columns:1fr}}
-.case{padding:16px 18px;border-radius:var(--r);background:var(--p);border:1px solid var(--ln);margin-bottom:12px}
-.case h4{margin:0 0 4px;font-size:16px}.case p{font-size:15px;margin:0;color:var(--mut)}
-.steps{display:grid;gap:10px;counter-reset:s}.steps div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:start}
-.steps div::before{counter-increment:s;content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--g);color:light-dark(#fff,#0c1512);display:grid;place-items:center;font-weight:700;font-size:14px}
-aside.side{position:sticky;top:84px;align-self:start;display:grid;gap:14px}
-@media(max-width:900px){aside.side{position:static}}
-.side .box{padding:18px;border-radius:var(--r);background:var(--gd);color:#e6f3ec}.side .box p{color:#c9e2d6;font-size:14.5px}
-.side .box b{color:#fff}
-.side .ref{padding:16px;border-radius:var(--r);border:1px solid var(--ln);font-size:14px}.side .ref ul{padding-left:18px;margin:6px 0 0}
-.pn{display:flex;justify-content:space-between;gap:10px;margin-top:28px;flex-wrap:wrap}
-/* tools */
-.tool{padding:18px;border-radius:var(--r);background:var(--s);margin:8px 0 16px}
-.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.fg label{display:grid;gap:4px;font-size:14px;font-weight:600}
-.fg input,.fg select{min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--ln);background:var(--p)}
-.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
-.out div{padding:12px 14px;border-radius:10px;background:var(--p)}
-.out b{display:block;font-size:24px;color:var(--g);line-height:1.15}.out span{font-size:13px;color:var(--mut)}
-.verdict{margin-top:12px;padding:12px 14px;border-radius:10px;font-weight:600;background:var(--p);border-left:4px solid var(--a)}
-.verdict.ok{border-color:var(--g)}
-table.t{border-collapse:collapse;width:100%;font-size:15px}table.t td,table.t th{padding:8px 10px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}
-table.t th{font-size:13px;color:var(--mut);font-weight:700}
-/* quiz */
-.q{padding:16px 0;border-bottom:1px solid var(--ln)}.q:last-of-type{border:0}
-.q p{font-weight:600;margin-bottom:8px}
-.q label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;border:1px solid var(--ln);margin-bottom:6px;cursor:pointer;background:var(--p)}
-.q label input{margin-top:5px;width:18px;height:18px;flex:none}
-.q label.right{border-color:var(--g);background:color-mix(in srgb,var(--g) 12%,var(--p))}
-.q label.wrong{border-color:var(--a);background:color-mix(in srgb,var(--a) 12%,var(--p))}
-.q .why{font-size:14px;color:var(--mut);margin:6px 0 0}
-</style>
-<div class="dtop"><div class="w"><div class="n" id="dN"></div><h1 id="dT" style="font-size:clamp(28px,3.6vw,42px)"></h1><p id="dL" style="color:var(--mut);margin:0"></p><div class="chips" id="chips"></div></div></div>
-<div class="w dbody"><article class="pane" id="pane"></article>
-<aside class="side"><div class="box" id="takeaway"></div><div class="ref" id="refs"></div></aside></div>
+  <div class="wrap">
+    <div class="mdhead" id="mdhead"></div>
+    <div class="slidebar" id="slidebar" role="tablist"></div>
+    <div class="stage"><article class="slide" id="slide"></article></div>
+    <div class="snav"><button class="btn ghost" id="sPrev"><i data-i="left"></i>Sebelumnya</button><span id="sCount"></span><button class="btn" id="sNext">Lanjut<i data-i="right"></i></button></div>
+  </div>
+  <div class="drawer" id="drawer" hidden><div class="drawer-in"><div class="drawer-h"><b>Bacaan modul ini</b><button class="icon-btn" id="drawerX" aria-label="Tutup"><i data-i="x"></i></button></div><div id="drawerList"></div></div></div>
 </section>
 
-<!-- TES -->
-<section class="view" id="v-tes" hidden>
-<style>
-.tw{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:32px;padding-block:36px 56px}
-@media(max-width:900px){.tw{grid-template-columns:1fr}}
-.seg{display:inline-flex;border:1px solid var(--ln);border-radius:999px;padding:4px;margin-bottom:12px}
-.seg button{min-height:40px;padding:6px 16px;border-radius:999px;border:0;background:none;font-weight:700;cursor:pointer;color:var(--mut)}
-.seg button.on{background:var(--g);color:light-dark(#fff,#0c1512)}
-.score{padding:20px;border-radius:var(--r);background:var(--gd);color:#e6f3ec;position:sticky;top:84px}
-.score .big{font-size:52px;font-weight:800;color:#fff;line-height:1}
-.cmp{display:grid;gap:10px;margin-top:16px}.cmp div{display:grid;grid-template-columns:80px minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:14px}
-.cmp .bar{background:#1d6a51}.cmp .bar i{background:#f6b29d}.cmp div:last-child .bar i{background:#fff}
-</style>
-<div class="w tw"><div>
-<h2>Pre-test dan post-test</h2>
-<p>10 soal. Kerjakan sebelum kelas, lalu ulangi setelah kelas untuk lihat peningkatannya.</p>
-<div class="seg" role="tablist"><button id="tPre" class="on">Pre-test</button><button id="tPost">Post-test</button></div>
-<form id="testForm"></form>
-<div class="cta"><button class="btn" id="tSubmit">Kirim jawaban</button><button class="btn o" id="tReset">Ulangi</button></div>
-</div>
-<div><div class="score"><div style="font-size:14px">Skor terakhir</div><div class="big" id="tScore">-</div><div id="tMsg" style="font-size:14px;color:#c9e2d6;margin-top:6px">Belum ada jawaban.</div>
-<div class="cmp" id="tCmp"></div></div></div>
-</div>
-</section>
+<!-- CEK KAWASAN -->
+<section class="view" id="v-cek" hidden><div class="wrap" id="cekBox"></div></section>
 
-<!-- SELF ASSESSMENT -->
-<section class="view" id="v-nilai" hidden>
-<style>
-.sa{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:32px;padding-block:36px 56px}
-@media(max-width:900px){.sa{grid-template-columns:1fr}}
-.sg h3{margin-top:24px;padding-top:12px;border-top:2px solid var(--g)}
-.it{padding:12px 0;border-bottom:1px solid var(--ln)}
-.it p{font-weight:600;margin-bottom:6px;font-size:15.5px}
-.opt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.opt label{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border:1px solid var(--ln);border-radius:10px;font-size:13.5px;cursor:pointer;background:var(--p);line-height:1.4}
-.opt label:has(input:checked){border-color:var(--g);background:color-mix(in srgb,var(--g) 12%,var(--p))}
-.opt input{margin-top:3px;flex:none}
-@media(max-width:640px){.opt{grid-template-columns:1fr}}
-.res{position:sticky;top:84px;padding:20px;border-radius:var(--r);background:var(--s)}
-.res .big{font-size:48px;font-weight:800;color:var(--g);line-height:1}
-.ar{display:grid;grid-template-columns:110px minmax(0,1fr) 46px;gap:8px;align-items:center;font-size:14px;margin:8px 0}
-</style>
-<div class="w sa"><div>
-<h2>Cek kondisi kawasan</h2>
-<p>Pilih yang paling sesuai dengan kawasan Anda. 3 = sudah bagus, 1 = baru mulai. Sebagian besar butir diambil dari Permenperin 26/2025.</p>
-<label style="display:grid;gap:4px;font-weight:600;font-size:14px;max-width:420px">Nama kawasan<input id="saNama" placeholder="Contoh: Kawasan Industri Cikarang Barat" style="min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--ln);background:var(--p)"></label>
-<div class="sg" id="saForm"></div>
-</div>
-<div><div class="res"><div style="font-size:14px;color:var(--mut)">Skor kawasan</div><div class="big" id="saScore">0%</div><div id="saCount" class="note"></div><div id="saBars" style="margin-top:12px"></div>
-<p class="note" style="margin-top:12px">Ini hanya untuk latihan, bukan nilai akreditasi resmi.</p>
-<a class="btn" href="#aksi" role="button" style="display:inline-flex;align-items:center;text-decoration:none">Susun rencana aksi</a></div></div>
-</div>
-</section>
-
-<!-- RENCANA AKSI -->
-<section class="view" id="v-aksi" hidden>
-<style>
-.ak{padding-block:36px 56px}
-.akl{display:grid;gap:10px;margin:16px 0}
-.akr{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr) 130px 130px;gap:10px;align-items:start;padding:14px;border-radius:var(--r);border:1px solid var(--ln);background:var(--p)}
-.akr b{display:block}.akr small{color:var(--mut)}
-.akr select,.akr input{min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--ln);background:var(--p);width:100%}
-.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--s);color:var(--g);margin-bottom:4px}
-.tag.inv{color:var(--a)}
-@media(max-width:760px){.akr{grid-template-columns:1fr 1fr}.akr>div:first-child,.akr>div:nth-child(2){grid-column:1/-1}}
-.empty{padding:28px;border-radius:var(--r);background:var(--s);text-align:center}
-</style>
-<div class="w ak">
-<h2>Rencana aksi</h2>
-<p>Daftar ini muncul dari hasil cek kondisi yang nilainya masih 1 atau 2. Isi siapa yang pegang dan kapan targetnya, lalu salin.</p>
-<div id="akList"></div>
-<div class="cta"><button class="btn" id="akCopy">Salin rencana aksi</button><a class="btn o" href="#nilai" role="button" style="display:inline-flex;align-items:center;text-decoration:none">Ubah penilaian</a></div>
-<p class="note" id="akMsg"></p>
-</div>
-</section>
-
-<!-- JADWAL -->
-<section class="view" id="v-jadwal" hidden>
-<style>
-.jd{padding-block:36px 56px}
-.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:16px}
-.day{border-radius:var(--r);background:var(--p);border:1px solid var(--ln);overflow:hidden}
-.day h3{margin:0;padding:12px 14px;background:var(--gd);color:#fff;font-size:16px}
-.day ul{list-style:none;margin:0;padding:10px 14px 14px}.day li{padding:7px 0;border-bottom:1px dashed var(--ln);font-size:14.5px}.day li:last-child{border:0}
-.day li small{display:block;color:var(--mut);font-size:13px}
-@media(max-width:1000px){.days{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.days{grid-template-columns:1fr}}
-.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
-.roles div{padding:16px;border-radius:var(--r);background:var(--s)}.roles p{font-size:14.5px;margin:0;color:var(--mut)}
-@media(max-width:760px){.roles{grid-template-columns:1fr}}
-</style>
-<div class="w jd">
-<h2>Jadwal pelatihan</h2>
-<p>5 hari, total 35 jam, tatap muka. Jam dan lokasi kunjungan masih bisa berubah.</p>
-<div class="days" id="days"></div>
-<h2 style="margin-top:36px">Siapa mengerjakan apa</h2>
-<div class="roles"><div><h3>Fasilitator</h3><p>Mengurus peserta, materi, logistik kelas, dan kunjungan lapangan.</p></div><div><h3>Tutor / pelatih</h3><p>Mengajar modul, memandu diskusi dan latihan, menilai tugas.</p></div><div><h3>Pengembang kurikulum</h3><p>Menyusun isi 7 modul dan memastikan sesuai GIEF.</p></div></div>
-</div>
-</section>
-
-<!-- PERPUSTAKAAN -->
+<!-- PUSTAKA -->
 <section class="view" id="v-pustaka" hidden>
-<style>
-.lib{padding-block:36px 56px}
-.lhead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px}
-.lbar{display:grid;grid-template-columns:minmax(0,1fr) 200px 180px;gap:10px;margin:18px 0 8px}
-.lbar input,.lbar select,.qbox input,.qbox select,.gbar input{min-height:46px;padding:8px 14px;border-radius:12px;border:1px solid var(--ln);background:var(--p);width:100%}
-@media(max-width:720px){.lbar{grid-template-columns:1fr 1fr}.lbar input{grid-column:1/-1}}
-.cats{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 18px}
-.cats button{min-height:38px;padding:6px 14px;border-radius:999px;border:1px solid var(--ln);background:var(--p);cursor:pointer;font-size:14px;font-weight:600;color:var(--mut)}
-.cats button.on{background:var(--g);border-color:var(--g);color:light-dark(#fff,#0c1512)}
-.cats button small{font-weight:500;opacity:.75;margin-left:4px}
-.lgroup h3{margin:28px 0 10px;padding-top:12px;border-top:2px solid var(--g)}
-.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
-@media(max-width:420px){.dgrid{grid-template-columns:1fr}}
-.doc{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:var(--r);background:var(--p);border:1px solid var(--ln)}
-.doc.key{border-color:var(--g);box-shadow:inset 4px 0 0 var(--g)}
-.doc .meta{font-size:12.5px;font-weight:700;color:var(--a);letter-spacing:.02em;text-transform:uppercase}
-.doc h4{margin:0;font-size:16.5px;line-height:1.3}
-.doc p{font-size:14.5px;color:var(--mut);margin:0}
-.doc .facts{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--mut);margin-top:auto;padding-top:6px}
-.mods{display:flex;flex-wrap:wrap;gap:4px}
-.mods a{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--s);color:var(--g);text-decoration:none}
-.dact{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.dact .btn{min-height:40px;padding:7px 14px;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
-.matrix{overflow-x:auto;margin-top:12px}
-.matrix table{border-collapse:collapse;font-size:14px;min-width:760px;width:100%}
-.matrix th,.matrix td{border-bottom:1px solid var(--ln);padding:7px 8px;text-align:center}
-.matrix td:first-child,.matrix th:first-child{text-align:left}
-.matrix td a{color:var(--ink);text-decoration:none;font-weight:600}
-.matrix .dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--g)}
-.seg2{display:inline-flex;border:1px solid var(--ln);border-radius:999px;padding:4px}
-.seg2 button{min-height:38px;padding:6px 14px;border-radius:999px;border:0;background:none;font-weight:700;cursor:pointer;color:var(--mut)}
-.seg2 button.on{background:var(--g);color:light-dark(#fff,#0c1512)}
-.tl{display:grid;gap:0;margin-top:16px;border-left:3px solid var(--ln);padding-left:18px}
-.tl div{position:relative;padding:8px 0}
-.tl div::before{content:"";position:absolute;left:-26px;top:15px;width:13px;height:13px;border-radius:50%;background:var(--g);border:3px solid var(--bg)}
-.tl b{color:var(--a);margin-right:8px}
-</style>
-<div class="w lib">
-<div class="lhead"><div><h2>Perpustakaan dokumen</h2><p style="margin:0">Peraturan asli, kerangka internasional, dan studi kasus yang dipakai di modul. Semua bisa dibuka atau diunduh.</p></div>
-<div class="seg2" role="tablist"><button id="lvList" class="on">Daftar</button><button id="lvMap">Peta per modul</button><button id="lvTime">Lini masa</button></div></div>
-<div id="libList">
-<div class="lbar"><input id="lq" type="search" placeholder="Cari judul atau isi ringkasan, misalnya: air limbah, PROPER, PLTS" aria-label="Cari dokumen">
-<select id="lm" aria-label="Filter modul"><option value="">Semua modul</option></select>
-<select id="ll" aria-label="Filter bahasa"><option value="">Semua bahasa</option><option value="ID">Bahasa Indonesia</option><option value="EN">Bahasa Inggris</option></select></div>
-<div class="cats" id="lcats"></div>
-<div id="lout"></div>
-</div>
-<div id="libMap" hidden><p>Titik hijau berarti dokumen itu bacaan untuk modul tersebut.</p><div class="matrix" id="lmatrix"></div></div>
-<div id="libTime" hidden><p>Urutan terbit dokumen, dari yang terbaru.</p><div class="tl" id="ltl"></div></div>
-<p class="note" style="margin-top:24px">Dokumen disediakan untuk keperluan belajar. Untuk keputusan kepatuhan, selalu rujuk salinan resmi dari instansi penerbit.</p>
-</div>
+  <div class="wrap">
+    <div class="vhead"><div><h2>Perpustakaan</h2></div>
+      <div class="seg" role="tablist"><button id="tabDoc" class="on"><i data-i="folder"></i>Dokumen</button><button id="tabTerm"><i data-i="tag"></i>Istilah</button></div></div>
+    <div id="pDoc">
+      <div class="pbar"><label class="sbox"><i data-i="search"></i><input id="lq" type="search" placeholder="Cari dokumen" aria-label="Cari dokumen"></label><div class="cats" id="lcats"></div></div>
+      <div class="dgrid" id="lout"></div>
+    </div>
+    <div id="pTerm" hidden>
+      <div class="pbar"><label class="sbox"><i data-i="search"></i><input id="gq" type="search" placeholder="Cari istilah" aria-label="Cari istilah"></label></div>
+      <div class="glist" id="glist"></div>
+    </div>
+  </div>
 </section>
 
 <!-- TANYA -->
 <section class="view" id="v-tanya" hidden>
-<style>
-.tq{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;padding-block:36px 56px}
-@media(max-width:900px){.tq{grid-template-columns:1fr}}
-.qbox{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-top:12px}
-.qbox input{font-size:17px;min-height:52px}
-.qopt{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 4px;font-size:14px;color:var(--mut)}
-.qopt select{min-height:40px;width:auto;max-width:100%;padding:6px 10px}
-.sug{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
-.sug button{min-height:36px;padding:6px 12px;border-radius:999px;border:1px dashed var(--g);background:none;color:var(--g);cursor:pointer;font-size:14px;font-weight:600;text-align:left}
-.ans{margin-top:22px;display:grid;gap:14px}
-.card{padding:18px 20px;border-radius:var(--r);border:1px solid var(--ln);background:var(--p)}
-.card.ai{border-color:var(--g);background:color-mix(in srgb,var(--g) 6%,var(--p))}
-.card.faq{border-left:5px solid var(--a)}
-.card .lab{font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--a);margin-bottom:6px}
-.card.ai .lab{color:var(--g)}
-.card .body p{max-width:none}.card .body ul{padding-left:20px;margin:0 0 .6em}
-.cite{display:inline-block;min-width:22px;padding:0 6px;margin:0 1px;border-radius:6px;background:var(--g);color:light-dark(#fff,#0c1512);font-size:12px;font-weight:800;text-decoration:none;text-align:center;line-height:20px;vertical-align:1px}
-.srcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:13.5px}
-.srcs a{padding:3px 10px;border-radius:99px;background:var(--s);color:var(--g);text-decoration:none;font-weight:600}
-.psg{padding:14px 16px;border-radius:var(--r);border:1px solid var(--ln);background:var(--p)}
-.psg .h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;font-size:14px;margin-bottom:6px}
-.psg .h b{color:var(--ink)}.psg .h a{font-weight:700;white-space:nowrap}
-.psg p{font-size:14.5px;color:var(--mut);margin:0;max-width:none}
-.psg mark{background:color-mix(in srgb,var(--a) 25%,transparent);color:inherit;border-radius:3px;padding:0 1px}
-.psg .n{display:inline-block;min-width:22px;margin-right:6px;border-radius:6px;background:var(--s);color:var(--g);font-weight:800;text-align:center;font-size:12px;line-height:20px}
-.load{padding:14px;border-radius:var(--r);background:var(--s);font-size:14.5px}
-.tside{display:grid;gap:14px;align-self:start;position:sticky;top:84px}
-@media(max-width:900px){.tside{position:static}}
-.tside .box{padding:18px;border-radius:var(--r);background:var(--s);font-size:14.5px}
-.tside .box h3{font-size:16px}
-.tside ol{padding-left:18px;margin:0}.tside li{margin-bottom:6px}
-.hist button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--ln);padding:8px 0;cursor:pointer;color:var(--g);font-size:14px}
-.aistat{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--s);color:var(--mut)}
-.aistat i{width:8px;height:8px;border-radius:50%;background:var(--mut)}.aistat.on{color:var(--g)}.aistat.on i{background:var(--g)}
-</style>
-<div class="w tq"><div>
-<h2>Tanya isi dokumen</h2>
-<p style="margin:0">Ketik pertanyaan dalam bahasa sehari-hari. Jawaban diambil dari isi dokumen perpustakaan, lengkap dengan judul dan nomor halamannya.</p>
-<form class="qbox" id="qform"><input id="qin" type="search" autocomplete="off" maxlength="600" placeholder="Contoh: berapa luas RTH minimal kawasan industri?" aria-label="Pertanyaan"><button class="btn" type="submit">Tanya</button></form>
-<div class="qopt"><label for="qdoc">Cari di</label><select id="qdoc"><option value="">Semua dokumen</option></select><span class="aistat" id="aistat"><i></i><span>Memeriksa AI…</span></span></div>
-<div class="sug" id="qsug"></div>
-<div class="ans" id="qout"></div>
-</div>
-<aside class="tside">
-<div class="box"><h3>Cara kerjanya</h3><ol><li>Sistem mencari bagian paling relevan dari <span class="nDocs">28</span> dokumen (<span class="nPages">3.169</span> halaman).</li><li>Jika pertanyaan cocok dengan FAQ yang sudah dicek, jawabannya tampil paling atas.</li><li>Jika AI aktif, Claude merangkum jawaban hanya dari kutipan itu, dengan nomor rujukan.</li><li>Klik "Buka halaman" untuk membaca pasal aslinya.</li></ol></div>
-<div class="box"><h3>Pertanyaan terakhir Anda</h3><div class="hist" id="qhist"><p class="note" style="margin:0">Belum ada.</p></div></div>
-<p class="note">Jawaban adalah bahan belajar, bukan nasihat hukum. Selalu cek pasal aslinya.</p>
-</aside></div>
+  <div class="wrap chat">
+    <div class="chat-empty" id="chatEmpty">
+      <div class="bubble-ic"><i data-i="chat"></i></div>
+      <h2>Tanya isi dokumen</h2>
+      <p class="sub">Jawaban diambil dari <b class="nDocs">28</b> dokumen, lengkap dengan halaman sumbernya.</p>
+    </div>
+    <div class="thread" id="thread"></div>
+    <form class="ask" id="qform">
+      <div class="ask-row"><input id="qin" type="search" autocomplete="off" maxlength="600" placeholder="Tulis pertanyaan…" aria-label="Pertanyaan"><button class="btn round" type="submit" aria-label="Kirim"><i data-i="send"></i></button></div>
+      <div class="ask-opt"><select id="qdoc" aria-label="Batasi ke dokumen"><option value="">Semua dokumen</option></select><span class="aistat" id="aistat"><i></i><span>…</span></span></div>
+      <div class="sug" id="qsug"></div>
+    </form>
+  </div>
 </section>
 
-<!-- GLOSARIUM -->
-<section class="view" id="v-glosarium" hidden>
-<style>
-.gl{padding-block:36px 56px}
-.gbar{max-width:520px;margin:14px 0 18px}
-.glist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.glist div{padding:16px;border-radius:var(--r);background:var(--p);border:1px solid var(--ln)}
-.glist h3{font-size:17px;margin-bottom:4px;color:var(--g)}
-.glist p{font-size:14.5px;margin:0 0 6px;color:var(--mut)}
-.glist a{font-size:13.5px;font-weight:600}
-</style>
-<div class="w gl"><h2>Glosarium</h2><p>Istilah yang sering muncul di modul dan peraturan, dengan rujukan dokumennya.</p>
-<div class="gbar"><input id="gq" type="search" placeholder="Cari istilah" aria-label="Cari istilah"></div>
-<div class="glist" id="glist"></div></div>
-</section>
 </main>
-
-
-
-<script type="module">
-import {buildIndex,search,snippet,highlightTerms,tokens} from './assets/search.js';
-import {FAQ,GLOSSARY,REG_MAP,SUGGEST} from './assets/content.js';
-{
-const $=i=>document.getElementById(i);
-const store={get(k,d){try{return JSON.parse(localStorage.getItem('gief_'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('gief_'+k,JSON.stringify(v))}catch(e){}}};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=(n,d=0)=>Number.isFinite(n)?n.toLocaleString('id-ID',{maximumFractionDigits:d,minimumFractionDigits:d}):'-';
-
-const TABS=['Pengantar','Tujuan','Aturan','Konsep inti','Cara menilai','Perbaikan','Studi kasus','Latihan','Kuis'];
-
-const M=[
-{id:1,t:'Memahami GIEF',s:'Prinsip kawasan industri hijau, empat aspek penilaian, kerangka regulasi, dan pengalaman negara lain.',
-intro:'Kawasan industri hijau mengintegrasikan pengelolaan kawasan, kinerja lingkungan, manfaat sosial, dan nilai ekonomi. Di Indonesia, pijakannya adalah Permenperin No. 26 Tahun 2025 tentang Standar Kawasan Industri dan Akreditasi Kawasan Industri, sementara kerangka GIEF yang khusus sedang disusun Kementerian Perindustrian.',
-goals:['Menjelaskan konsep dan prinsip kawasan industri hijau serta bedanya dengan kawasan konvensional.','Mengenali empat aspek penilaian GIEF: manajemen kawasan, lingkungan, sosial, ekonomi.','Memahami kerangka regulasi dan pembagian peran pemerintah, pengelola, dan tenan.','Mengenali praktik baik dari Vietnam, Thailand, dan Korea Selatan.'],
-reg:[['Permenperin 26/2025','Standar kawasan industri dengan tiga aspek: infrastruktur, pengelolaan lingkungan, manajemen dan layanan. Akreditasi berlaku 5 tahun.'],['UU 3/2014','Undang-undang Perindustrian, dasar kewajiban industri berlokasi di kawasan industri.'],['PP 20/2024','Perwilayahan Industri, induk pengaturan standar kawasan industri.'],['UNIDO EIP Framework','Kerangka internasional eco-industrial park: manajemen, lingkungan, sosial, ekonomi.']],
-core:['Kawasan konvensional fokus pada lahan dan utilitas. Kawasan hijau menambah efisiensi sumber daya, pengelolaan lingkungan bersama, simbiosis industri, dan manfaat sosial-ekonomi.','Pengelola kawasan menyediakan infrastruktur bersama, mengumpulkan data tenan, dan menghubungkan tenan satu sama lain.','Penilaian dilakukan bertahap: kumpulkan data, bandingkan dengan indikator, temukan celah, susun prioritas perbaikan.'],
-assess:['Kumpulkan dokumen dasar: persetujuan lingkungan, rencana induk, laporan RKL-RPL, data utilitas.','Isi self-assessment indikatif di platform ini untuk memetakan posisi awal.','Tandai butir bernilai 1 dan 2 sebagai celah prioritas.'],
-quick:['Bentuk tim GIEF lintas fungsi di kantor pengelola.','Kirim kuesioner data dasar ke semua tenan.','Jadwalkan pengecekan dokumen lingkungan tenan dua kali setahun.'],
-invest:['Revisi rencana induk agar zonasi mendukung simbiosis industri.','Sistem informasi pemantauan kawasan terpadu.'],
-cases:[['Korea Selatan, program EIP nasional','Mulai 2005, otoritas kompleks industri Korea memfasilitasi jejaring pertukaran uap, limbah, dan produk samping antar-pabrik di kawasan seperti Ulsan.'],['Vietnam, kawasan percontohan EIP','Didukung UNIDO, beberapa kawasan industri menguji penerapan kriteria eco-industrial park dan regulasi nasionalnya.'],['Thailand, Eco Industrial Town','Otoritas kawasan industri Thailand mengembangkan kriteria kota industri ekologis bertingkat untuk kawasan yang dikelolanya.']],
-tool:'aspek',take:'GIEF tidak hanya soal lingkungan. Pengelolaan, sosial, dan ekonomi juga dinilai.',
-refs:['Permenperin No. 26/2025','UU No. 3/2014','PP No. 20/2024','UNIDO EIP Framework'],
-quiz:[['Tiga aspek Standar Kawasan Industri dalam Permenperin 26/2025 adalah...',['Infrastruktur, pengelolaan lingkungan, manajemen dan layanan','Energi, air, limbah','Sosial, ekonomi, budaya'],0,'Pasal 3 ayat (2) menyebut tiga aspek tersebut.'],['Status akreditasi kawasan industri berlaku selama...',['2 tahun','5 tahun','10 tahun'],1,'Pasal 35 ayat (5): status terakreditasi berlaku 5 tahun.'],['Bagian GIEF yang membedakannya dari standar kawasan industri biasa adalah...',['Luas kaveling','Aspek sosial dan ekonomi serta simbiosis industri','Jaringan telekomunikasi'],1,'GIEF memperluas penilaian ke manfaat sosial-ekonomi dan kolaborasi antar-tenan.']]},
-
-{id:2,t:'Kebutuhan energi dan pasokan energi terbarukan',s:'Baseline energi, audit, ISO 50001, efisiensi, PLTS atap, serta pemantauan dan pelaporan energi.',
-intro:'Energi adalah biaya operasional terbesar sekaligus sumber emisi utama kawasan. Modul ini mengajak peserta memulai dari baseline, mencari peluang efisiensi, lalu menilai potensi energi terbarukan, terutama PLTS atap.',
-goals:['Memetakan sumber dan pola konsumsi energi serta menyusun baseline dan EnPI.','Mengenali peluang efisiensi di fasilitas bersama dan operasi tenan.','Menilai potensi PLTS atap dari sisi teknis, regulasi, dan investasi.','Menghubungkan pemantauan energi dengan indikator GIEF.'],
-reg:[['PP 33/2023','Konservasi energi; kewajiban manajemen energi bagi pengguna energi besar.'],['Permen ESDM 2/2024','PLTS atap yang terhubung ke jaringan IUPTLU; ekspor listrik ke jaringan tidak lagi diperhitungkan sebagai pengurang tagihan.'],['ISO 50001:2018','Sistem manajemen energi: rencanakan, lakukan, periksa, perbaiki.'],['Permenperin 26/2025','Kriteria jaringan energi terbarukan: punya jaringan EBT (3), rencana dalam 2 tahun (2), belum ada rencana (1).']],
-core:['Mulai dari baseline. Tanpa data bulanan per tenan, penghematan tidak bisa dibuktikan.','EnPI sederhana: kWh per ton produk, kWh per m² lahan kawasan, atau kWh per pekerja.','PLTS atap paling cocok untuk beban siang hari. Karena ekspor tidak dihitung, kapasitas idealnya mengikuti beban siang minimum.','Model investasi: beli sendiri (CAPEX), sewa atau PPA dengan pihak ketiga (tanpa modal awal).'],
-assess:['Kumpulkan tagihan listrik dan BBM 12 bulan terakhir untuk fasilitas kawasan.','Minta data konsumsi tenan, minimal tahunan.','Hitung potensi PLTS atap dengan kalkulator di tab Latihan.'],
-quick:['Ganti penerangan jalan dan kantor ke LED dengan sensor.','Jadwal operasi pompa IPAL dan air baku di luar beban puncak.','Tunjuk manajer energi kawasan.'],
-invest:['PLTS atap di gedung bersama atau skema PPA untuk tenan.','Sistem pemantauan energi daring (smart meter) per tenan.'],
-cases:[['Indonesia, PLTS atap di kawasan industri','Beberapa kawasan di Jawa Barat dan Banten sudah memfasilitasi PLTS atap tenan lewat skema sewa atau PPA dengan pengembang. Cocok dibahas sebagai pola kerja sama pengelola dan tenan.'],['Internasional, ISO 50001 di klaster industri','Klaster industri di Asia memakai ISO 50001 bersama: satu tim energi kawasan membantu banyak tenan kecil yang tidak punya manajer energi sendiri.']],
-tool:'pv',take:'Catat pemakaian dulu, baru hemat, lalu pasang PLTS sesuai beban siang.',
-refs:['PP No. 33/2023','Permen ESDM No. 2/2024','ISO 50001:2018','Publikasi IRENA'],
-quiz:[['Langkah pertama manajemen energi kawasan adalah...',['Membeli panel surya','Menyusun baseline energi','Mengganti semua mesin'],1,'Baseline menjadi pembanding semua penghematan.'],['Menurut Permen ESDM 2/2024, listrik PLTS atap yang diekspor ke jaringan...',['Mengurangi tagihan penuh','Tidak diperhitungkan sebagai pengurang tagihan','Dibayar dua kali lipat'],1,'Karena itu kapasitas PLTS sebaiknya disesuaikan dengan beban siang.'],['Contoh EnPI yang tepat untuk tenan manufaktur adalah...',['kWh per ton produk','Jumlah lampu','Luas parkir'],0,'EnPI mengaitkan energi dengan output produksi.']]},
-
-{id:3,t:'Pengelolaan air',s:'Sumber air, baseline dan neraca air, efisiensi, panen air hujan, IPAL, dan daur ulang air.',
-intro:'Kawasan industri membutuhkan air yang andal untuk proses, sanitasi, dan lanskap, sekaligus menghasilkan air limbah. Modul ini melihat siklus air dari sumber hingga daur ulang.',
-goals:['Memetakan sumber, konsumsi, dan timbulan air limbah serta menyusun baseline air.','Mengenali peluang konservasi, panen air hujan, dan efisiensi.','Memahami proses IPAL dan peluang pemanfaatan air daur ulang.','Menghubungkan manajemen air terpadu dengan indikator GIEF.'],
-reg:[['UU 17/2019','Sumber Daya Air; dasar perizinan penggunaan air.'],['PP 22/2021','Penyelenggaraan perlindungan dan pengelolaan lingkungan hidup, termasuk baku mutu air.'],['Permen LHK P.16/2019','Baku mutu air limbah.'],['Permenperin 26/2025','Daur ulang air: lebih dari 20% (3), 11-20% (2), kurang dari 10% (1). IPAL terpadu dengan parameter pH, COD, TSS, NH3-N, dan debit.']],
-core:['Neraca air: air masuk = air terpakai + air hilang + air limbah. Selisih besar berarti ada kebocoran atau meter yang salah.','Pasang meter di titik masuk kawasan dan di setiap tenan.','Panen air hujan cocok untuk kebutuhan non-minum: siram taman, flushing, pendinginan.','Air olahan IPAL bisa dipakai ulang untuk utilitas tenan jika kualitasnya sesuai.'],
-assess:['Hitung persentase air daur ulang terhadap air yang disalurkan ke kawasan.','Cek frekuensi uji sampel air limbah tenan (pH, COD, TSS, NH3-N, debit).','Pastikan saluran limbah terpisah dari drainase hujan.'],
-quick:['Sosialisasi larangan pengambilan air tanah ke seluruh tenan, dipantau minimal setahun sekali.','Biopori dan sumur resapan di area kantor dan RTH.','Perbaikan kebocoran pipa distribusi.'],
-invest:['Unit daur ulang air (ultrafiltrasi, RO) di IPAL terpadu.','Kolam retensi dan penampungan air hujan skala kawasan.'],
-cases:[['Indonesia, daur ulang air IPAL kawasan','Beberapa kawasan industri di Jabodetabek mengolah ulang air IPAL untuk utilitas dan pendingin tenan, terutama saat pasokan air baku terbatas.'],['Singapura, NEWater untuk industri','Air limbah olahan tingkat tinggi dipasok ke kawasan industri dan pabrik semikonduktor sebagai air proses.']],
-tool:'water',take:'Pasang meter dulu. Tanpa data, kebocoran dan peluang daur ulang tidak kelihatan.',
-refs:['UU No. 17/2019','PP No. 22/2021','Permen LHK P.16/2019','Permenperin No. 26/2025','UNIDO EIP Framework'],
-quiz:[['Agar mendapat nilai 3 di Permenperin 26/2025, daur ulang air kawasan harus...',['Lebih dari 20% dari air yang disalurkan','Minimal 5%','Tidak diatur'],0,'Kriteria 2.3a Lampiran Permenperin 26/2025.'],['Parameter kunci IPAL terpadu untuk nilai tertinggi meliputi...',['pH, COD, TSS, NH3-N, debit','Suhu saja','Warna dan bau'],0,'Disebut di kriteria infrastruktur IPAL.'],['Air hujan yang dipanen paling tepat dipakai untuk...',['Air minum langsung','Kebutuhan non-minum seperti siram dan flushing','Dibuang ke IPAL'],1,'Tanpa pengolahan lanjutan, air hujan dipakai untuk non-minum.']]},
-
-{id:4,t:'Limbah industri, daur ulang, dan simbiosis industri',s:'Klasifikasi limbah B3 dan non-B3, hierarki limbah, pemulihan sumber daya, dan pertukaran antar-tenan.',
-intro:'Limbah satu pabrik bisa menjadi bahan baku pabrik lain. Modul ini dimulai dari klasifikasi dan kepatuhan, lalu bergerak ke hierarki limbah dan simbiosis industri.',
-goals:['Membedakan limbah B3, non-B3, dan sampah domestik beserta aturannya.','Menerapkan hierarki: cegah, kurangi, guna ulang, daur ulang, pulihkan.','Memetakan potensi pertukaran sumber daya antar-tenan.','Memahami model bisnis dan syarat penerapan simbiosis industri.'],
-reg:[['UU 18/2008','Pengelolaan sampah.'],['PP 22/2021','Pengelolaan limbah B3 dan non-B3.'],['Permen LHK 6/2021','Tata cara dan persyaratan pengelolaan limbah B3.'],['Permen LHK 19/2021','Tata cara pengelolaan limbah non-B3.'],['Permenperin 26/2025','Pemilahan, pengumpulan, pengangkutan sampah terpadu; dekomposisi sampah organik di seluruh area untuk nilai 3.']],
-core:['Klasifikasi menentukan prosedur. Salah klasifikasi berarti risiko hukum.','Inventaris limbah per tenan: jenis, jumlah per bulan, cara kelola saat ini, biaya.','Simbiosis industri: pertukaran limbah, produk samping, energi, atau air antar-pabrik.','Pengelola kawasan bisa membantu: mengumpulkan data, mempertemukan tenan, dan membantu urusan izin.'],
-assess:['Susun inventaris limbah kawasan dari laporan tenan.','Tandai limbah yang sama-sama dihasilkan banyak tenan: peluang fasilitas bersama.','Gunakan latihan pencocokan di tab Latihan.'],
-quick:['Tempat sampah terpilah organik, anorganik, dan residu di area bersama.','Komposter untuk sampah organik taman dan kantin.','Forum tenan triwulanan soal limbah.'],
-invest:['Fasilitas pemulihan material (MRF) bersama.','Infrastruktur pipa uap atau logistik untuk pertukaran produk samping.'],
-cases:[['Kalundborg, Denmark','Sejak 1970-an, kilang, pembangkit, pabrik gipsum, farmasi, dan kota saling bertukar gas, uap, air, dan gipsum. Contoh simbiosis yang tumbuh dari kerja sama bisnis, bukan perintah.'],['Ulsan, Korea Selatan','Program EIP nasional memfasilitasi pertukaran uap dan limbah antar-pabrik petrokimia dengan pendampingan dan studi kelayakan dari pemerintah.']],
-tool:'sym',take:'Limbah satu pabrik bisa jadi bahan baku pabrik lain. Mulai dari mendata limbah tiap tenan.',
-refs:['UU No. 18/2008','PP No. 22/2021','Permen LHK No. 6/2021','Permen LHK No. 19/2021','UNIDO EIP Toolkit'],
-quiz:[['Urutan hierarki limbah dari yang paling diutamakan adalah...',['Daur ulang, cegah, buang','Cegah, kurangi, guna ulang, daur ulang, pulihkan, buang','Buang, bakar, timbun'],1,'Pencegahan selalu paling atas.'],['Peran pengelola kawasan dalam simbiosis industri yang paling tepat adalah...',['Memaksa tenan bertukar limbah','Fasilitator data, pertemuan, dan izin','Membeli semua limbah tenan'],1,'Simbiosis berhasil karena layak secara bisnis, dengan pengelola sebagai fasilitator.'],['Kalundborg dikenal sebagai contoh...',['Kawasan berikat','Simbiosis industri','Kota pintar'],1,'Kalundborg adalah contoh klasik simbiosis industri.']]},
-
-{id:5,t:'Bangunan hijau dan ruang terbuka hijau',s:'Prinsip dan sertifikasi BGH, kriteria desain, audit dan retrofit, serta perencanaan RTH.',
-intro:'Pabrik, gudang, kantor, dan fasilitas umum menyumbang konsumsi energi dan air. RTH memperbaiki kualitas udara, suhu, dan resapan. Modul ini menggabungkan keduanya.',
-goals:['Memahami prinsip bangunan hijau dan kerangka BGH di Indonesia.','Mengenali kriteria energi, air, material, kualitas udara dalam ruang, dan manajemen bangunan.','Melakukan audit awal dan memilih retrofit prioritas.','Merencanakan, menghitung, dan mengelola RTH kawasan.'],
-reg:[['PP 16/2021','Peraturan pelaksanaan UU Bangunan Gedung, termasuk bangunan gedung hijau.'],['Permen PUPR 21/2021','Penilaian kinerja Bangunan Gedung Hijau (BGH).'],['UU 26/2007 dan PP 21/2021','Penataan ruang, RTRW dan RDTR.'],['Permenperin 26/2025','RTH minimal 10% luas kawasan. Nilai 3 jika RTH lebih dari 15%, nilai 2 jika 10-15%. Kaveling industri maksimal 70%.']],
-core:['Desain pasif dulu: orientasi bangunan, ventilasi silang, pencahayaan alami, atap reflektif.','Retrofit dengan balik modal cepat: LED, sensor, keran hemat air, perbaikan insulasi atap.','RTH sebaiknya direncanakan, bukan sisa lahan. Bisa berupa sabuk hijau, taman, dan jalur hijau di samping drainase.','Pilih vegetasi lokal yang tahan panas dan berakar dalam.'],
-assess:['Hitung persentase RTH dengan kalkulator di tab Latihan.','Lakukan walk-through audit gedung kantor pengelola.','Bandingkan konsumsi energi per m² antar-gedung.'],
-quick:['Audit sederhana gedung pengelola, ganti lampu dan keran.','Penanaman pohon peneduh di koridor jalan.','Inventaris RTH dengan peta dan foto.'],
-invest:['Sertifikasi BGH untuk gedung baru.','Atap hijau atau cool roof di gudang besar.'],
-cases:[['Indonesia, sertifikasi Greenship dan BGH','Sejumlah gedung kantor dan fasilitas industri sudah tersertifikasi Greenship GBCI atau BGH; jadi rujukan desain untuk kantor pengelola kawasan.'],['Internasional, EDGE untuk bangunan industri','Standar EDGE dipakai untuk pabrik dan gudang di negara berkembang dengan target penghematan energi, air, dan material minimal 20%.']],
-tool:'rth',take:'Gedung hemat energi dan RTH yang cukup adalah hal paling mudah dilihat penilai.',
-refs:['PP No. 16/2021','Permen PUPR No. 21/2021','UU No. 26/2007','Permenperin No. 26/2025','EDGE, Greenship GBCI'],
-quiz:[['RTH minimal kawasan industri menurut Permenperin 26/2025 adalah...',['5%','10%','30%'],1,'Pasal 5 ayat (1) huruf b.'],['Retrofit dengan balik modal tercepat biasanya...',['Mengganti seluruh atap','Lampu LED dan sensor','Membangun gedung baru'],1,'Biaya rendah dan penghematan langsung terasa.'],['Regulasi penilaian kinerja Bangunan Gedung Hijau adalah...',['Permen PUPR 21/2021','UU 13/2003','POJK 51/2017'],0,'Permen PUPR 21/2021 mengatur BGH.']]},
-
-{id:6,t:'Menyusun laporan keberlanjutan',s:'Kerangka pelaporan, materialitas, keterlibatan pemangku kepentingan, indikator, data, dan struktur laporan.',
-intro:'Laporan keberlanjutan merekam kemajuan kawasan dan mengomunikasikannya ke tenan, pemerintah, investor, dan masyarakat. Modul ini menyusun laporan dari nol dengan langkah praktis.',
-goals:['Memahami tujuan, prinsip, dan kerangka pelaporan beserta aturan di Indonesia.','Menentukan topik material melalui keterlibatan pemangku kepentingan.','Memilih indikator dan mengelola serta memverifikasi data.','Menyusun kerangka laporan keberlanjutan kawasan.'],
-reg:[['POJK 51/2017','Keuangan berkelanjutan; kewajiban laporan keberlanjutan bagi lembaga jasa keuangan, emiten, dan perusahaan publik.'],['GRI Standards','Standar pelaporan dampak yang paling banyak dipakai.'],['IFRS S1 dan S2','Standar pengungkapan keberlanjutan dan iklim untuk investor.'],['Permenperin 26/2025','Pelaporan RKL-RPL tiap semester dan pemantauan emisi tiap 6 bulan menjadi sumber data laporan.']],
-core:['Materialitas: topik yang paling berdampak dan paling penting bagi pemangku kepentingan.','Satu indikator, satu pemilik data, satu cara hitung. Tulis di kamus data.','Batas laporan harus jelas: hanya operasi pengelola, atau termasuk tenan.','Tampilkan target, capaian, dan rencana; bukan hanya cerita baik.'],
-assess:['Petakan pemangku kepentingan dan topik yang mereka pedulikan.','Nilai topik dengan matriks materialitas di tab Latihan.','Cek ketersediaan data untuk tiap indikator.'],
-quick:['Kamus data indikator kawasan.','Survei singkat ke tenan dan warga sekitar.','Rangkum laporan RKL-RPL yang sudah ada.'],
-invest:['Verifikasi eksternal (assurance).','Sistem data keberlanjutan terpusat.'],
-cases:[['Indonesia, laporan keberlanjutan kawasan','Pengelola kawasan yang tercatat di bursa sudah menerbitkan laporan keberlanjutan sesuai POJK 51/2017; strukturnya bisa jadi contoh bagi kawasan swasta lain.'],['Internasional, pelaporan EIP','Kawasan percontohan UNIDO menerbitkan laporan kinerja dengan indikator EIP sebagai bahan pemantauan dan promosi investasi.']],
-tool:'mat',take:'Pilih topik yang penting, lalu pastikan datanya jelas sumbernya.',
-refs:['GRI Standards','IFRS S1 dan S2','POJK No. 51/POJK.03/2017','UNIDO EIP Framework'],
-quiz:[['Materialitas dalam pelaporan berarti...',['Semua topik dilaporkan sama rinci','Fokus pada topik paling berdampak dan penting bagi pemangku kepentingan','Hanya topik keuangan'],1,'Materialitas memusatkan laporan.'],['Regulasi OJK tentang keuangan berkelanjutan adalah...',['POJK 51/2017','PP 22/2021','UU 18/2008'],0,'POJK 51/POJK.03/2017.'],['Verifikasi eksternal bertujuan...',['Memperindah laporan','Meningkatkan kredibilitas data','Mengurangi jumlah halaman'],1,'Assurance menguatkan kepercayaan pembaca.']]},
-
-{id:7,t:'Aspek sosial dan ekonomi kawasan industri hijau',s:'Ketenagakerjaan, K3, keterlibatan masyarakat, inklusi, kontribusi ekonomi lokal, dan pemantauan.',
-intro:'Kawasan industri hijau juga harus menyejahterakan pekerja dan masyarakat sekitar. Modul ini memetakan isu sosial dan ekonomi serta cara mengukurnya.',
-goals:['Memahami pentingnya kinerja sosial dan ekonomi dalam GIEF.','Mengenali aturan ketenagakerjaan, K3, dan tanggung jawab sosial.','Menilai kontribusi ekonomi: tenaga kerja, UMKM lokal, penghematan efisiensi.','Memilih indikator sosial-ekonomi dan peluang perbaikannya.'],
-reg:[['UU 13/2003','Ketenagakerjaan (sebagaimana diubah UU Cipta Kerja).'],['PP 50/2012','Sistem Manajemen K3 (SMK3).'],['UU 40/2007','Perseroan Terbatas; kewajiban tanggung jawab sosial dan lingkungan.'],['ISO 26000 dan standar ILO','Panduan tanggung jawab sosial dan kerja layak.']],
-core:['K3 kawasan: jalan, utilitas bersama, tanggap darurat, dan koordinasi dengan tenan.','Mekanisme keluhan yang mudah diakses pekerja dan warga.','Rekrutmen dan pelatihan tenaga kerja lokal, kesetaraan gender.','Pengadaan lokal dan ruang usaha UMKM; Permenperin 26/2025 mewajibkan alokasi kaveling untuk industri kecil dan menengah.'],
-assess:['Hitung persentase pekerja lokal dan perempuan di kawasan.','Catat jumlah keluhan masyarakat dan waktu penyelesaiannya.','Hitung nilai pengadaan dari pemasok lokal.'],
-quick:['Kanal pengaduan warga (WhatsApp, kotak saran) dengan SLA respon.','Bursa kerja kawasan bersama Disnaker setempat.','Pendataan UMKM sekitar sebagai calon pemasok.'],
-invest:['Pusat pelatihan vokasi kawasan.','Program pengembangan pemasok lokal bersama tenan.'],
-cases:[['Indonesia, bursa kerja dan vokasi kawasan','Beberapa kawasan bermitra dengan SMK dan BLK setempat untuk menyiapkan tenaga kerja lokal sesuai kebutuhan tenan.'],['Internasional, indikator sosial EIP','Kerangka UNIDO memasukkan sistem manajemen sosial, fasilitas sosial, dan dialog komunitas sebagai syarat eco-industrial park.']],
-tool:'sosek',take:'Kalau pekerja dan warga merasakan manfaatnya, kawasan lebih mudah didukung.',
-refs:['UU No. 13/2003','PP No. 50/2012','UU No. 40/2007','ISO 26000:2010','GRI Standards'],
-quiz:[['Regulasi Sistem Manajemen K3 adalah...',['PP 50/2012','PP 33/2023','UU 26/2007'],0,'PP 50/2012 mengatur SMK3.'],['Contoh indikator ekonomi lokal yang baik adalah...',['Persentase nilai pengadaan dari pemasok lokal','Jumlah rapat direksi','Warna gedung'],0,'Indikator terukur dan relevan dengan dampak lokal.'],['Mekanisme keluhan yang efektif harus...',['Hanya untuk pekerja tetap','Mudah diakses dan punya target waktu respon','Dirahasiakan dari warga'],1,'Aksesibilitas dan kepastian respon membangun kepercayaan.']]}
-];
-
-const DONE=store.get('done',{});
-const pos=[[140,105,1],[557,110,6],[200,320,2],[520,300,3],[300,165,4],[60,200,5],[405,268,7]];
-
-/* hotspots */
-$('hs').innerHTML=pos.map(([x,y,n])=>`<g class="hs" tabindex="0" role="link" aria-label="Modul ${n}: ${esc(M[n-1].t)}" data-m="${n}"><circle class="dot" cx="${x}" cy="${y}" r="14" fill="#f0805f" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="${y+4}" text-anchor="middle" fill="#fff">${n}</text></g>`).join('');
-$('hs').addEventListener('click',e=>{const g=e.target.closest('.hs');if(g)location.hash='m'+g.dataset.m});
-$('hs').addEventListener('keydown',e=>{const g=e.target.closest('.hs');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();location.hash='m'+g.dataset.m}});
-
-function renderProg(){$('progList').innerHTML=M.map(m=>{const d=DONE[m.id]||0;return `<div class="prow"><a href="#m${m.id}">Modul ${m.id}. ${esc(m.t)}</a><div class="bar"><i style="width:${d}%"></i></div><span>${d}%</span></div>`}).join('')}
-$('mgrid').innerHTML=M.map(m=>`<a class="mc" href="#m${m.id}"><span class="n">Modul ${m.id}</span><h3>${esc(m.t)}</h3><p>${esc(m.s)}</p><small>${m.quiz.length} soal kuis + 1 latihan</small></a>`).join('');
-
-/* detail */
-let cur=null,tab=0;
-function openM(id){cur=M[id-1];tab=0;$('dN').textContent='Modul '+cur.id+' / 7';$('dT').textContent=cur.t;$('dL').textContent=cur.s;
-$('chips').innerHTML=TABS.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('');
-$('takeaway').innerHTML=`<p style="margin:0 0 4px;font-size:13px">Intinya</p><b>${esc(cur.take)}</b>`;
-$('refs').innerHTML='<b>Sumber</b><ul>'+cur.refs.map(r=>`<li>${esc(r)}</li>`).join('')+'</ul>';
-libReady.then(()=>{const ds=LIB.docs.filter(d=>d.modules.includes(cur.id));if(!ds.length)return;
-$('refs').innerHTML=`<b>Bacaan modul ini</b><ul class="rl">${ds.map(d=>`<li><a href="${d.url}" target="_blank" rel="noopener">${esc(d.short)}</a> <span class="note">${d.pages} hlm · ${mb(d.bytes)}</span> · <a href="${d.url}" download="${esc(d.file)}">unduh</a></li>`).join('')}</ul><p style="margin:10px 0 0;font-size:14px"><a href="#pustaka?m=${cur.id}">Lihat di perpustakaan</a> · <a href="#tanya">Tanya isi dokumen</a></p><p class="note" style="margin:10px 0 0">Rujukan lain: ${esc(cur.refs.filter(r=>!docForReg(r)).join(', ')||'-')}</p>`})
-showTab(0)}
-$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showTab(+b.dataset.i)});
-const li=a=>'<ul>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>';
-function showTab(i){tab=i;[...$('chips').children].forEach((b,k)=>b.classList.toggle('on',k===i));const m=cur;let h='';
-if(i===0)h=`<h2>Pengantar</h2><p>${esc(m.intro)}</p><h3>Yang dipelajari</h3>${li(m.goals.slice(0,2))}`;
-if(i===1)h=`<h2>Tujuan pembelajaran</h2><p>Setelah modul ini, Anda bisa:</p>${li(m.goals)}`;
-if(i===2)h=`<h2>Aturan terkait</h2><div class="reg">${m.reg.map(([a,b])=>{const d=docForReg(a);return `<div><b>${d&&BY[d]?`<a href="${BY[d].url}" target="_blank" rel="noopener">${esc(a)}</a>`:esc(a)}</b><span>${esc(b)}${d&&BY[d]?` <a href="#tanya?doc=${d}" style="white-space:nowrap">Tanya isinya</a>`:''}</span></div>`}).join('')}</div><p class="note">Nama aturan yang bergaris bawah bisa dibuka langsung. Aturan lain belum ada di perpustakaan.</p>`;
-if(i===3)h=`<h2>Konsep inti</h2>${li(m.core)}`;
-if(i===4)h=`<h2>Cara menilai kinerja</h2><div class="steps">${m.assess.map(x=>`<div><span>${esc(x)}</span></div>`).join('')}</div>`;
-if(i===5)h=`<h2>Opsi perbaikan</h2><div class="two"><div><h3>Bisa langsung jalan</h3>${li(m.quick)}</div><div><h3>Perlu biaya</h3>${li(m.invest)}</div></div>`;
-if(i===6)h=`<h2>Studi kasus</h2>${m.cases.map(([a,b])=>`<div class="case"><h4>${esc(a)}</h4><p>${esc(b)}</p></div>`).join('')}`;
-if(i===7)h=`<h2>Latihan</h2>${TOOLS[m.tool].html}`;
-if(i===8)h=`<h2>Intinya</h2><p>${esc(m.take)}</p><h3>Kuis</h3><form id="mq">${quizHTML(m.quiz,'mq')}</form><div class="cta"><button class="btn" id="mqGo" type="button">Periksa jawaban</button></div><p id="mqRes" style="font-weight:700;margin-top:10px"></p>`;
-h+=`<div class="pn">${i>0?`<button class="btn o" id="pv">Sebelumnya</button>`:'<span></span>'}${i<8?`<button class="btn" id="nx">Lanjut: ${TABS[i+1]}</button>`:(m.id<7?`<a class="btn" href="#m${m.id+1}" role="button" style="text-decoration:none">Modul ${m.id+1}</a>`:`<a class="btn" href="#tes" role="button" style="text-decoration:none">Kerjakan post-test</a>`)}</div>`;
-$('pane').innerHTML=h;
-if(i===7)TOOLS[m.tool].init();
-$('pv')?.addEventListener('click',()=>{showTab(i-1);scrollTo({top:0})});
-$('nx')?.addEventListener('click',()=>{showTab(i+1);scrollTo({top:0})});
-$('mqGo')?.addEventListener('click',()=>{const s=grade($('mq'),m.quiz,'mq');$('mqRes').textContent=`Benar ${s} dari ${m.quiz.length}.`;});
-const pct=Math.round((i+1)/9*100);if((DONE[m.id]||0)<pct){DONE[m.id]=pct;store.set('done',DONE)}
-}
-function quizHTML(Q,p){return Q.map(([q,o],k)=>`<div class="q"><p>${k+1}. ${esc(q)}</p>${o.map((x,j)=>`<label><input type="radio" name="${p}${k}" value="${j}"><span>${esc(x)}</span></label>`).join('')}<p class="why" hidden></p></div>`).join('')}
-function grade(f,Q,p){let s=0;Q.forEach(([,o,a,w],k)=>{const box=f.querySelectorAll('.q')[k];const v=f.querySelector(`input[name="${p}${k}"]:checked`);box.querySelectorAll('label').forEach((l,j)=>{l.classList.remove('right','wrong');if(j===a)l.classList.add('right');else if(v&&+v.value===j)l.classList.add('wrong')});if(v&&+v.value===a)s++;const y=box.querySelector('.why');y.hidden=false;y.textContent=w});return s}
-
-/* TOOLS */
-const N=id=>parseFloat($(id)?.value)||0;
-const TOOLS={
-aspek:{html:`<p>Kegiatan ini masuk aspek apa? Pilih, lalu klik Periksa.</p><div class="tool"><table class="t" id="asT"></table><div class="cta"><button class="btn" type="button" id="asGo">Periksa</button></div><p id="asR" style="font-weight:700;margin-top:8px"></p></div>`,
-items:[['Menyusun rencana induk dengan zonasi pendukung simbiosis','Manajemen kawasan'],['Uji sampel air limbah tenan dua kali setahun','Lingkungan'],['Bursa kerja untuk warga desa sekitar','Sosial'],['Program pemasok lokal dan UMKM','Ekonomi'],['Pemantauan emisi tiap 6 bulan','Lingkungan'],['Kanal pengaduan masyarakat','Sosial']],
-init(){const A=['Manajemen kawasan','Lingkungan','Sosial','Ekonomi'];$('asT').innerHTML='<tr><th>Kegiatan</th><th>Aspek</th></tr>'+this.items.map(([k],i)=>`<tr><td>${esc(k)}</td><td><select id="as${i}" style="min-height:44px;border-radius:10px;border:1px solid var(--ln);background:var(--p);padding:6px"><option value="">Pilih</option>${A.map(a=>`<option>${a}</option>`).join('')}</select></td></tr>`).join('');
-$('asGo').onclick=()=>{let s=0;this.items.forEach(([,a],i)=>{const e=$('as'+i);const ok=e.value===a;if(ok)s++;e.style.borderColor=ok?'var(--g)':'var(--a)'});$('asR').textContent=`Tepat ${s} dari ${this.items.length}.`+(s<this.items.length?' Yang bergaris merah masih salah.':'')}}},
-pv:{html:`<p>Hitung kira-kira berapa PLTS atap yang bisa dipasang. Angkanya bisa diganti.</p><div class="tool"><div class="fg">
-<label>Luas atap tersedia (m²)<input id="pvA" type="number" value="5000" min="0"></label>
-<label>Luas per kWp (m²)<input id="pvD" type="number" value="6.5" step="0.1"></label>
-<label>Produksi spesifik (kWh/kWp/tahun)<input id="pvY" type="number" value="1300"></label>
-<label>Beban siang minimum (kW)<input id="pvL" type="number" value="400"></label>
-<label>Tarif listrik (Rp/kWh)<input id="pvT" type="number" value="1115"></label>
-<label>Biaya investasi (Rp juta/kWp)<input id="pvC" type="number" value="13"></label>
-<label>Faktor emisi jaringan (tCO2/MWh)<input id="pvE" type="number" value="0.87" step="0.01"></label></div>
-<div class="out" id="pvO"></div><div class="verdict" id="pvV"></div></div>
-<p class="note">Angka awal hanya contoh untuk Jawa. Ganti dengan data kawasan Anda.</p>`,
-init(){const f=()=>{const roof=N('pvA')/Math.max(N('pvD'),.1),cap=Math.min(roof,N('pvL')),kwh=cap*N('pvY'),save=kwh*N('pvT'),capex=cap*N('pvC')*1e6,pb=save>0?capex/save:NaN,co2=kwh/1000*N('pvE');
-$('pvO').innerHTML=[[fmt(roof),'kWp muat di atap'],[fmt(cap),'kWp disarankan'],[fmt(kwh/1000),'MWh per tahun'],['Rp '+fmt(save/1e6),'juta hemat per tahun'],['Rp '+fmt(capex/1e9,2),'miliar investasi'],[fmt(pb,1),'tahun balik modal'],[fmt(co2),'tCO2 dihindari/tahun']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
-const v=$('pvV');if(roof>N('pvL')){v.className='verdict';v.textContent=`Atap muat ${fmt(roof)} kWp, tetapi beban siang hanya ${fmt(N('pvL'))} kW. Karena ekspor tidak dihitung (Permen ESDM 2/2024), kapasitas dibatasi ke beban siang.`}else{v.className='verdict ok';v.textContent='Kapasitas dibatasi luas atap. Seluruh produksi bisa dipakai sendiri di siang hari.'}};
-['pvA','pvD','pvY','pvL','pvT','pvC','pvE'].forEach(i=>$(i).addEventListener('input',f));f()}},
-water:{html:`<p>Cek berapa persen air yang sudah didaur ulang di kawasan Anda.</p><div class="tool"><div class="fg">
-<label>Air disalurkan ke kawasan (m³/hari)<input id="wI" type="number" value="12000"></label>
-<label>Air limbah masuk IPAL (m³/hari)<input id="wW" type="number" value="8500"></label>
-<label>Air olahan dipakai ulang (m³/hari)<input id="wR" type="number" value="1400"></label>
-<label>Air terjual/terpakai tercatat di meter tenan (m³/hari)<input id="wM" type="number" value="10800"></label></div>
-<div class="out" id="wO"></div><div class="verdict" id="wV"></div></div>`,
-init(){const f=()=>{const r=N('wR')/Math.max(N('wI'),1)*100,loss=(N('wI')-N('wM'))/Math.max(N('wI'),1)*100,pot=N('wW')*.6;
-$('wO').innerHTML=[[fmt(r,1)+'%','air daur ulang'],[fmt(loss,1)+'%','air tak tercatat'],[fmt(pot),'m³/hari potensi daur ulang (asumsi 60% air limbah)']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
-const sc=r>20?3:r>=11?2:1;const v=$('wV');v.className='verdict'+(sc===3?' ok':'');v.textContent=`Nilai kriteria daur ulang air: ${sc}. `+(sc<3?`Tambah sekitar ${fmt(Math.max(0,N('wI')*.2-N('wR')+1))} m³/hari air daur ulang untuk melewati 20%.`:'Sudah di atas 20%.')+(loss>10?' Air tak tercatat di atas 10%: cek kebocoran dan meter.':'')};
-['wI','wW','wR','wM'].forEach(i=>$(i).addEventListener('input',f));f()}},
-sym:{html:`<p>Ada 6 tenan contoh. Limbahnya cocok dipakai tenan mana? Pilih, lalu klik Periksa.</p><div class="tool"><div class="scroll"><table class="t" id="syT"></table></div><div class="cta"><button class="btn" type="button" id="syGo">Periksa pasangan</button></div><p id="syR" style="font-weight:700;margin-top:8px"></p></div><p class="note">Tenan di atas hanya contoh.</p>`,
-d:[['Pabrik makanan ringan','Sisa minyak goreng dan kulit singkong','Kemasan karton','Pabrik pakan ternak'],['Pembangkit uap kawasan','Uap sisa bertekanan rendah','Air demin','Pabrik kertas'],['Pabrik kertas','Lumpur kertas (sludge)','Uap proses','Pabrik bata dan semen'],['Pabrik baja ringan','Potongan logam','Listrik','Pengepul logam / peleburan'],['Pabrik pakan ternak','Debu pakan','Bahan organik','Pabrik kompos'],['Pabrik bata dan semen','Panas buang kiln','Bahan pengisi mineral','Pengering kawasan']],
-init(){const opts=[...new Set(this.d.map(r=>r[3]))].sort();$('syT').innerHTML='<tr><th>Tenan</th><th>Keluaran sisa</th><th>Dicocokkan ke</th></tr>'+this.d.map(([t,o],i)=>`<tr><td>${esc(t)}</td><td>${esc(o)}</td><td><select id="sy${i}" style="min-height:44px;border-radius:10px;border:1px solid var(--ln);background:var(--p);padding:6px"><option value="">Pilih</option>${opts.map(x=>`<option>${esc(x)}</option>`).join('')}</select></td></tr>`).join('');
-$('syGo').onclick=()=>{let s=0;this.d.forEach((r,i)=>{const e=$('sy'+i),ok=e.value===r[3];if(ok)s++;e.style.borderColor=ok?'var(--g)':'var(--a)'});$('syR').textContent=`Tepat ${s} dari ${this.d.length}. Selanjutnya bahas syarat teknis, izin, dan harganya.`}}},
-rth:{html:`<p>Cek apakah RTH dan luas kaveling sudah sesuai aturan.</p><div class="tool"><div class="fg">
-<label>Luas total kawasan (ha)<input id="rT" type="number" value="500"></label>
-<label>Luas kaveling industri (ha)<input id="rK" type="number" value="340"></label>
-<label>Luas RTH (ha)<input id="rG" type="number" value="58"></label></div>
-<div class="out" id="rO"></div><div class="verdict" id="rV"></div></div>`,
-init(){const f=()=>{const t=Math.max(N('rT'),.01),g=N('rG')/t*100,k=N('rK')/t*100,sg=g>15?3:g>=10?2:1,sk=k<=70?3:k<=75?2:1;
-$('rO').innerHTML=[[fmt(g,1)+'%','RTH dari total'],[fmt(k,1)+'%','kaveling industri'],[sg,'nilai kriteria RTH'],[sk,'nilai kriteria kaveling']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
-const v=$('rV');v.className='verdict'+(sg===3&&sk===3?' ok':'');v.textContent=(g<10?`RTH di bawah minimum 10%. Kurang ${fmt(t*.1-N('rG'),1)} ha.`:g<=15?`RTH memenuhi minimum. Tambah ${fmt(t*.15-N('rG')+.1,1)} ha untuk nilai tertinggi.`:'RTH sudah di atas 15%.')+(k>70?' Kaveling industri melebihi 70%.':'')};
-['rT','rK','rG'].forEach(i=>$(i).addEventListener('input',f));f()}},
-mat:{html:`<p>Beri nilai 1-5: seberapa penting topik ini dan seberapa besar dampaknya. Topik dengan nilai tertinggi masuk laporan lebih dulu.</p><div class="tool"><div class="scroll"><table class="t" id="maT"></table></div><h3>Urutan topik</h3><div id="maO"></div></div>`,
-d:['Energi dan emisi','Air dan air limbah','Limbah dan simbiosis','RTH dan keanekaragaman hayati','K3 dan hak pekerja','Hubungan masyarakat','Ekonomi lokal dan UMKM','Tata kelola dan kepatuhan'],
-init(){const sel=(id,v)=>`<select id="${id}" style="min-height:44px;border-radius:10px;border:1px solid var(--ln);background:var(--p);padding:6px">${[1,2,3,4,5].map(n=>`<option${n===v?' selected':''}>${n}</option>`).join('')}</select>`;const dv=[[5,5],[4,5],[4,4],[3,3],[5,4],[4,3],[3,3],[3,4]];
-$('maT').innerHTML='<tr><th>Topik</th><th>Penting bagi pemangku kepentingan</th><th>Dampak</th></tr>'+this.d.map((t,i)=>`<tr><td>${esc(t)}</td><td>${sel('ms'+i,dv[i][0])}</td><td>${sel('mi'+i,dv[i][1])}</td></tr>`).join('');
-const f=()=>{const r=this.d.map((t,i)=>[t,N('ms'+i)+N('mi'+i)]).sort((a,b)=>b[1]-a[1]);$('maO').innerHTML=r.map(([t,s],i)=>`<div class="prow"><span style="text-align:left;color:var(--ink);font-weight:${i<3?700:500}">${esc(t)}</span><div class="bar"><i style="width:${s*10}%;background:${i<3?'var(--a)':'var(--g)'}"></i></div><span>${s}/10</span></div>`).join('')};
-$('maT').addEventListener('change',f);f()}},
-sosek:{html:`<p>Hitung beberapa angka sosial dan ekonomi kawasan.</p><div class="tool"><div class="fg">
-<label>Total pekerja di kawasan<input id="sT" type="number" value="24000"></label>
-<label>Pekerja dari kabupaten setempat<input id="sL" type="number" value="9600"></label>
-<label>Pekerja perempuan<input id="sF" type="number" value="7900"></label>
-<label>Belanja pengelola total (Rp juta/tahun)<input id="sB" type="number" value="85000"></label>
-<label>Belanja ke pemasok lokal (Rp juta/tahun)<input id="sP" type="number" value="21000"></label>
-<label>Keluhan masyarakat masuk/tahun<input id="sK" type="number" value="36"></label>
-<label>Keluhan selesai/tahun<input id="sS" type="number" value="29"></label></div>
-<div class="out" id="sO"></div></div><p class="note">Angka awal hanya contoh.</p>`,
-init(){const f=()=>{const t=Math.max(N('sT'),1);$('sO').innerHTML=[[fmt(N('sL')/t*100,1)+'%','pekerja lokal'],[fmt(N('sF')/t*100,1)+'%','pekerja perempuan'],[fmt(N('sP')/Math.max(N('sB'),1)*100,1)+'%','pengadaan lokal'],[fmt(N('sS')/Math.max(N('sK'),1)*100,0)+'%','keluhan terselesaikan']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('')};
-['sT','sL','sF','sB','sP','sK','sS'].forEach(i=>$(i).addEventListener('input',f));f()}}
-};
-
-/* TEST */
-const TQ=[M[0].quiz[0],M[0].quiz[1],M[1].quiz[0],M[1].quiz[1],M[2].quiz[0],M[3].quiz[0],M[4].quiz[0],M[5].quiz[0],M[6].quiz[0],M[6].quiz[1]];
-let mode='pre';const TS=store.get('test',{});
-function drawTest(){$('testForm').innerHTML=quizHTML(TQ,'t');$('tPre').classList.toggle('on',mode==='pre');$('tPost').classList.toggle('on',mode==='post');drawScore()}
-function drawScore(){const v=TS[mode];$('tScore').textContent=v==null?'-':v*10;$('tMsg').textContent=v==null?'Belum ada jawaban.':(mode==='pre'?'Tersimpan. Kerjakan lagi di post-test setelah kelas.':'Tersimpan.');
-$('tCmp').innerHTML=['pre','post'].map(k=>`<div><span>${k==='pre'?'Pre-test':'Post-test'}</span><div class="bar"><i style="width:${(TS[k]??0)*10}%"></i></div><span>${TS[k]==null?'-':TS[k]*10}</span></div>`).join('')+(TS.pre!=null&&TS.post!=null?`<p style="margin:6px 0 0;font-size:14px">Peningkatan ${TS.post*10-TS.pre*10} poin.</p>`:'')}
-$('tPre').onclick=()=>{mode='pre';drawTest()};$('tPost').onclick=()=>{mode='post';drawTest()};
-$('tSubmit').onclick=()=>{TS[mode]=grade($('testForm'),TQ,'t');store.set('test',TS);drawScore()};
-$('tReset').onclick=()=>drawTest();
-
-/* SELF ASSESSMENT */
-const SA=[
-['Manajemen kawasan',[['Rencana induk dan simbiosis','Zonasi/kaveling mendukung simbiosis industri sudah masuk rencana induk','Belum, tetapi ada rencana revisi','Tidak ada rencana memasukkan'],['Struktur organisasi','Mengakomodasi infrastruktur, lingkungan, energi, air, layanan, humas','Sebagian fungsi ada','Belum ada fungsi lingkungan/energi khusus'],['Pengecekan dokumen lingkungan tenan','2 kali setahun','Minimal 1 kali setahun','Tidak periodik'],['Pelaporan RKL-RPL','Tiap semester','Minimal 1 kali setahun','Tidak periodik']]],
-['Lingkungan',[['Daur ulang air','Lebih dari 20% air tersalur','11-20%','Kurang dari 10%'],['Pengendalian air tanah','Sosialisasi ke seluruh tenan dan dipantau lebih dari 1x/tahun','Sosialisasi seluruh tenan, pantau 1x/tahun','Sebagian tenan, tanpa pemantauan'],['Uji air limbah tenan','Lebih dari 2x/tahun dengan pH, COD, TSS, NH3-N, debit','2x/tahun dengan pH, COD, TSS','Minimal 1x/tahun'],['Pengelolaan sampah','Pemilahan, pengumpulan, pengangkutan terpadu','Pemilahan, pengumpulan, pengangkutan','Hanya pengumpulan dan pengangkutan'],['Pemantauan emisi','Berkala tiap 6 bulan','Terlewat 1 semester','Baru mulai semester ini'],['Energi terbarukan','Sudah ada jaringan EBT','Rencana dalam 2 tahun','Belum ada rencana'],['RTH','Lebih dari 15% luas kawasan','10-15%','Sekitar 10% atau kurang']]],
-['Sosial',[['K3 kawasan','SMK3 kawasan dan koordinasi tanggap darurat dengan tenan','Prosedur darurat ada, koordinasi terbatas','Diserahkan ke masing-masing tenan'],['Mekanisme keluhan','Kanal terbuka dengan target waktu respon dan laporan','Kanal ada tanpa target waktu','Belum ada kanal resmi'],['Tenaga kerja lokal','Program rekrutmen dan pelatihan lokal bersama tenan','Bursa kerja sesekali','Belum ada program']]],
-['Ekonomi',[['Pengadaan lokal','Target dan data belanja pemasok lokal','Ada data tanpa target','Belum didata'],['UMKM dan IKM','Kaveling dan program pembinaan IKM berjalan','Kaveling IKM dialokasikan','Belum ada alokasi'],['Penghematan efisiensi','Penghematan energi/air dihitung dan dilaporkan','Dihitung sesekali','Belum dihitung']]]];
-const SV=store.get('sa',{});
-$('saForm').innerHTML=SA.map(([g,its],gi)=>`<h3>${g}</h3>`+its.map(([q,...o],ii)=>{const k=gi+'_'+ii;return `<div class="it"><p>${esc(q)}</p><div class="opt">${o.map((x,j)=>`<label><input type="radio" name="sa${k}" id="sa${k}_${3-j}" value="${3-j}"${SV[k]==3-j?' checked':''}><span><b>${3-j}</b> ${esc(x)}</span></label>`).join('')}</div></div>`}).join('')).join('');
-$('saNama').value=store.get('nama','');$('saNama').addEventListener('input',e=>store.set('nama',e.target.value));
-$('saForm').addEventListener('change',e=>{const m=e.target.name?.match(/^sa(\d+_\d+)$/);if(m){SV[m[1]]=+e.target.value;store.set('sa',SV);drawSA()}});
-function drawSA(){let tot=0,max=0,n=0;const bars=SA.map(([g,its],gi)=>{let s=0,c=0;its.forEach((_,ii)=>{const v=SV[gi+'_'+ii];if(v){s+=v;c++}});tot+=s;max+=c*3;n+=c;const p=c?Math.round(s/(c*3)*100):0;return `<div class="ar"><span>${g}</span><div class="bar"><i style="width:${p}%"></i></div><span>${c?p+'%':'-'}</span></div>`}).join('');
-const all=SA.reduce((a,[,i])=>a+i.length,0);$('saScore').textContent=(max?Math.round(tot/max*100):0)+'%';$('saCount').textContent=`${n} dari ${all} sudah diisi`;$('saBars').innerHTML=bars}
-
-/* ACTION PLAN */
-const AP=store.get('ap',{});
-function modFor(gi,ii){const q=SA[gi][1][ii][0];if(/air/i.test(q))return 3;if(/sampah/i.test(q))return 4;if(/RTH/.test(q))return 5;if(/EBT|terbarukan|efisiensi/i.test(q))return 2;if(/RKL|emisi/i.test(q))return 6;if(gi>=2)return 7;return 1}
-function drawAP(){const rows=[];SA.forEach(([g,its],gi)=>its.forEach(([q,a],ii)=>{const v=SV[gi+'_'+ii];if(v&&v<3)rows.push({k:gi+'_'+ii,g,q,a,v,m:modFor(gi,ii)})}));
-if(!rows.length){$('akList').innerHTML=`<div class="empty"><h3>Belum ada yang perlu diperbaiki</h3><p style="margin:0 auto 12px">Isi cek kondisi kawasan dulu. Yang nilainya 1 atau 2 akan muncul di sini.</p><a class="btn" href="#nilai" role="button" style="display:inline-flex;text-decoration:none">Cek kondisi kawasan</a></div>`;return}
-rows.sort((a,b)=>a.v-b.v);
-$('akList').innerHTML='<div class="akl">'+rows.map(r=>{const s=AP[r.k]||{};const hi=r.v===1;return `<div class="akr"><div><span class="tag${hi?' inv':''}">${hi?'Penting':'Perlu'} · ${esc(r.g)}</span><b>${esc(r.q)}</b><small>Target: ${esc(r.a)}. Pelajari Modul ${r.m}.</small></div><div><label class="note" for="akp${r.k}">Penanggung jawab</label><input id="akp${r.k}" data-k="${r.k}" data-f="pic" value="${esc(s.pic||'')}" placeholder="Misal: Divisi Lingkungan"></div><div><label class="note" for="akw${r.k}">Target</label><select id="akw${r.k}" data-k="${r.k}" data-f="w">${['3 bulan','6 bulan','12 bulan','24 bulan'].map(x=>`<option${(s.w||(hi?'6 bulan':'12 bulan'))===x?' selected':''}>${x}</option>`).join('')}</select></div><div><label class="note" for="akj${r.k}">Jenis</label><select id="akj${r.k}" data-k="${r.k}" data-f="j">${['Quick win','Investasi'].map(x=>`<option${(s.j||'Quick win')===x?' selected':''}>${x}</option>`).join('')}</select></div></div>`}).join('')+'</div>';
-$('akList').dataset.rows=JSON.stringify(rows.map(r=>[r.k,r.g,r.q,r.a]))}
-$('akList').addEventListener('input',e=>{const t=e.target;if(t.dataset.k){(AP[t.dataset.k]??={})[t.dataset.f]=t.value;store.set('ap',AP)}});
-$('akCopy').onclick=async()=>{const rows=JSON.parse($('akList').dataset.rows||'[]');if(!rows.length){$('akMsg').textContent='Belum ada butir untuk disalin.';return}
-const txt=`RENCANA AKSI GIEF${$('saNama').value?' - '+$('saNama').value:''}\n\n`+rows.map(([k,g,q,a],i)=>{const s=AP[k]||{};return `${i+1}. [${g}] ${q}\n   Target kondisi: ${a}\n   Penanggung jawab: ${s.pic||'-'} | Waktu: ${s.w||'-'} | Jenis: ${s.j||'Quick win'}`}).join('\n\n');
-try{await navigator.clipboard.writeText(txt);$('akMsg').textContent='Tersalin.'}catch(e){$('akMsg').textContent='Gagal menyalin. Coba salin manual.'}};
-
-/* JADWAL */
-const D=[['Hari 1',[['Pembukaan dan pre-test','1 jam'],['Modul 1. Memahami GIEF','4 jam'],['Latihan pemetaan aspek dan regulasi','2 jam']]],['Hari 2',[['Modul 2. Energi dan EBT','4 jam'],['Latihan kalkulator PLTS atap','1 jam'],['Modul 3. Air, bagian 1','2 jam']]],['Hari 3',[['Modul 3. Air, bagian 2','2 jam'],['Modul 4. Limbah dan simbiosis','4 jam'],['Latihan pencocokan simbiosis','1 jam']]],['Hari 4',[['Modul 5. Bangunan hijau dan RTH','3 jam'],['Kunjungan lapangan ke kawasan industri','4 jam']]],['Hari 5',[['Modul 6. Laporan keberlanjutan','2,5 jam'],['Modul 7. Sosial dan ekonomi','2,5 jam'],['Presentasi rencana aksi dan post-test','2 jam']]]];
-$('days').innerHTML=D.map(([d,s])=>`<div class="day"><h3>${d}</h3><ul>${s.map(([a,b])=>`<li>${esc(a)}<small>${b}</small></li>`).join('')}</ul></div>`).join('');
-
-
-/* ===== DATA PERPUSTAKAAN ===== */
-let LIB={categories:[],docs:[]};const BY={};
-const mb=b=>b>=1e6?fmt(b/1e6,1)+' MB':fmt(b/1e3)+' KB';
-const libReady=fetch('data/library.json').then(r=>r.json()).then(j=>{LIB=j;j.docs.forEach(d=>BY[d.id]=d);
-document.querySelectorAll('.nDocs').forEach(e=>e.textContent=j.docs.length);
-document.querySelectorAll('.nPages').forEach(e=>e.textContent=fmt(j.docs.reduce((a,d)=>a+d.pages,0)));
-$('qdoc').innerHTML='<option value="">Semua dokumen</option>'+j.categories.filter(([c])=>j.docs.some(d=>d.cat===c)).map(([c,n])=>`<optgroup label="${esc(n)}">${j.docs.filter(d=>d.cat===c).map(d=>`<option value="${d.id}">${esc(d.short)}</option>`).join('')}</optgroup>`).join('');
-return j}).catch(()=>LIB);
-const docLink=(id,page)=>BY[id]?BY[id].url+(page?'#page='+page:''):'#pustaka';
-const docName=id=>BY[id]?.short||id;
-function docForReg(name){for(const [re,id] of REG_MAP)if(re.test(name))return id;return null}
-
-/* beranda: dokumen kunci + jalur belajar */
-function renderHome(){libReady.then(()=>{
-$('hDocs').textContent=LIB.docs.length;$('hPages').textContent=fmt(LIB.docs.reduce((a,d)=>a+d.pages,0));
-const key=['permenperin-26-2025','eip-framework-2021','pp-20-2024','permenlh-7-2025','pp-33-2023','permenesdm-2-2024'];
-$('homeKey').innerHTML=key.filter(k=>BY[k]).map(k=>{const d=BY[k];return `<a class="kd" href="#pustaka?doc=${d.id}"><span>${esc(d.type)} · ${d.year}</span><b>${esc(d.short)}</b><small>${esc(d.summary.split('. ')[0])}.</small></a>`}).join('')})}
-$('homeAsk').addEventListener('submit',e=>{e.preventDefault();const v=$('homeQ').value.trim();if(v)location.hash='tanya?q='+encodeURIComponent(v)});
-
-/* ===== PERPUSTAKAAN ===== */
-let lcat='';
-$('lm').innerHTML='<option value="">Semua modul</option>'+M.map(m=>`<option value="${m.id}">Modul ${m.id}. ${esc(m.t)}</option>`).join('');
-function docCard(d){const mods=d.modules.map(n=>`<a href="#m${n}" title="${esc(M[n-1].t)}">M${n}</a>`).join('');
-return `<div class="doc${d.key?' key':''}" id="doc-${d.id}"><div class="meta">${esc(d.type)} · ${d.year} · ${esc(d.issuer)}</div><h4>${esc(d.title)}</h4><p>${esc(d.summary)}</p>
-<div class="facts"><span>${d.pages} halaman</span><span>${mb(d.bytes)}</span><span>${d.lang==='EN'?'Bahasa Inggris':'Bahasa Indonesia'}</span>${d.key?'<span style="color:var(--g);font-weight:700">Dokumen kunci</span>':''}</div>
-<div class="mods">${mods}</div>
-<div class="dact"><a class="btn" href="${d.url}" target="_blank" rel="noopener">Buka</a><a class="btn o" href="${d.url}" download="${esc(d.file)}">Unduh</a><a class="btn o" href="#tanya?doc=${d.id}">Tanya isinya</a></div></div>`}
-function renderLib(focus){
-const q=$('lq').value.trim().toLowerCase(),m=+$('lm').value||0,lang=$('ll').value;
-const ok=d=>(!lcat||d.cat===lcat)&&(!m||d.modules.includes(m))&&(!lang||d.lang===lang)&&(!q||(d.title+' '+d.short+' '+d.summary+' '+d.issuer+' '+d.year).toLowerCase().includes(q));
-const counts={};LIB.docs.forEach(d=>counts[d.cat]=(counts[d.cat]||0)+1);
-$('lcats').innerHTML=`<button data-c="" class="${lcat?'':'on'}">Semua<small>${LIB.docs.length}</small></button>`+LIB.categories.filter(([c])=>counts[c]).map(([c,n])=>`<button data-c="${c}" class="${lcat===c?'on':''}">${esc(n)}<small>${counts[c]}</small></button>`).join('');
-const groups=LIB.categories.map(([c,n])=>[n,LIB.docs.filter(d=>d.cat===c&&ok(d))]).filter(([,a])=>a.length);
-$('lout').innerHTML=groups.length?groups.map(([n,a])=>`<div class="lgroup"><h3>${esc(n)}</h3><div class="dgrid">${a.map(docCard).join('')}</div></div>`).join(''):'<div class="empty"><p style="margin:0 auto">Tidak ada dokumen yang cocok. Coba kata lain, atau <a href="#tanya">cari di isi dokumen</a>.</p></div>';
-if(focus){const el=$('doc-'+focus);if(el){el.scrollIntoView({block:'center'});el.style.outline='3px solid var(--a)';setTimeout(()=>el.style.outline='',2500)}}}
-$('lcats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){lcat=b.dataset.c;renderLib()}});
-['lq','lm','ll'].forEach(i=>$(i).addEventListener('input',()=>renderLib()));
-function libView(v){['List','Map','Time'].forEach(k=>{$('lv'+k).classList.toggle('on',k===v);$('lib'+k).hidden=k!==v})}
-$('lvList').onclick=()=>libView('List');$('lvMap').onclick=()=>{libView('Map');renderMatrix()};$('lvTime').onclick=()=>{libView('Time');renderTimeline()};
-function renderMatrix(){$('lmatrix').innerHTML=`<table><tr><th>Dokumen</th>${M.map(m=>`<th title="${esc(m.t)}"><a href="#m${m.id}">M${m.id}</a></th>`).join('')}</tr>`+
-LIB.categories.map(([c,n])=>{const a=LIB.docs.filter(d=>d.cat===c);return a.length?`<tr><th colspan="8" style="text-align:left;padding-top:14px;color:var(--a)">${esc(n)}</th></tr>`+a.map(d=>`<tr><td><a href="${d.url}" target="_blank" rel="noopener">${esc(d.short)}</a></td>${M.map(m=>`<td>${d.modules.includes(m.id)?'<span class="dot" aria-label="ya"></span>':''}</td>`).join('')}</tr>`).join(''):''}).join('')+'</table>'}
-function renderTimeline(){$('ltl').innerHTML=[...LIB.docs].sort((a,b)=>b.year-a.year||a.short.localeCompare(b.short)).map(d=>`<div><b>${d.year}</b><a href="#pustaka?doc=${d.id}">${esc(d.short)}</a> <span class="note">· ${esc(d.issuer)}</span></div>`).join('')}
-
-/* ===== GLOSARIUM ===== */
-function renderGlos(){libReady.then(()=>{const q=$('gq').value.trim().toLowerCase();
-const a=GLOSSARY.filter(([t,d])=>!q||(t+' '+d).toLowerCase().includes(q)).sort((x,y)=>x[0].localeCompare(y[0]));
-$('glist').innerHTML=a.length?a.map(([t,d,s])=>`<div><h3>${esc(t)}</h3><p>${esc(d)}</p>${s&&BY[s]?`<a href="#pustaka?doc=${s}">Sumber: ${esc(docName(s))}</a>`:''}</div>`).join(''):'<p>Istilah tidak ditemukan. <a href="#tanya">Coba tanyakan</a>.</p>'})}
-$('gq').addEventListener('input',renderGlos);
-
-/* ===== TANYA ===== */
-let IX=null,ixLoading=null,AI=null;
-function loadIx(){if(IX)return Promise.resolve(IX);if(ixLoading)return ixLoading;
-ixLoading=fetch('data/kb.json').then(r=>{if(!r.ok)throw new Error('kb');return r.json()}).then(kb=>{IX=buildIndex(kb);return IX});ixLoading.catch(()=>ixLoading=null);return ixLoading}
-function checkAI(){if(AI!==null)return Promise.resolve(AI);
-return fetch('api/ask',{method:'GET'}).then(r=>r.ok?r.json():{ai:false}).then(j=>AI=!!j.ai).catch(()=>AI=false).then(v=>{const s=$('aistat');s.classList.toggle('on',v);s.querySelector('span').textContent=v?'Jawaban AI aktif':'Mode kutipan (AI belum aktif)';return v})}
-$('qsug').innerHTML=SUGGEST.map(s=>`<button type="button">${esc(s)}</button>`).join('');
-$('qsug').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('qin').value=b.textContent;ask()}});
-$('qform').addEventListener('submit',e=>{e.preventDefault();ask()});
-const HIST=store.get('qhist',[]);
-function drawHist(){$('qhist').innerHTML=HIST.length?HIST.map(h=>`<button type="button">${esc(h)}</button>`).join(''):'<p class="note" style="margin:0">Belum ada.</p>'}
-$('qhist').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('qin').value=b.textContent;ask()}});
-function mark(text,q){const terms=highlightTerms(q).map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));let h=esc(text);if(!terms.length)return h;
-return h.replace(new RegExp('\\b('+terms.join('|')+')[a-z]*','gi'),'<mark>$&</mark>')}
-function faqMatch(q){const qt=new Set(tokens(q));if(!qt.size)return[];
-return FAQ.map(f=>{const ft=new Set(tokens(f.q+' '+f.k));let hit=0;qt.forEach(t=>{if(ft.has(t))hit++});return [f,hit/qt.size,hit]}).filter(([,r,h])=>r>=.5&&(h>=2||qt.size===1)).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>x[0])}
-function mdLite(s,src){let h=esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
-h=h.replace(/\[(\d{1,2})\]/g,(m,n)=>{const x=src.find(z=>z.n==n);return x?`<a class="cite" href="${x.url}" target="_blank" rel="noopener" title="${esc(x.title)}, hlm. ${x.page}">${n}</a>`:m});
-const lines=h.split(/\n/);let out='',ul=false;for(const l of lines){const m=l.match(/^\s*[-*•]\s+(.*)/);if(m){if(!ul){out+='<ul>';ul=true}out+=`<li>${m[1]}</li>`}else{if(ul){out+='</ul>';ul=false}if(l.trim())out+=`<p>${l}</p>`}}if(ul)out+='</ul>';return out}
-let askSeq=0;
-async function ask(){const q=$('qin').value.trim();if(q.length<3){$('qin').focus();return}
-const seq=++askSeq,doc=$('qdoc').value;
-const i=HIST.indexOf(q);if(i>=0)HIST.splice(i,1);HIST.unshift(q);HIST.length=Math.min(HIST.length,8);store.set('qhist',HIST);drawHist();
-history.replaceState(null,'','#tanya?q='+encodeURIComponent(q)+(doc?'&doc='+doc:''));
-const out=$('qout');out.innerHTML='<div class="load" id="qload">Mencari di dokumen…</div>';$('qsug').hidden=true;
-let faq=doc?[]:faqMatch(q);
-const faqHtml=faq.map(f=>`<div class="card faq"><div class="lab">Jawaban singkat (FAQ terverifikasi)</div><div class="body"><p><b>${esc(f.q)}</b></p><p>${esc(f.a)}</p></div><div class="srcs">${f.src.map(([d,p])=>`<a href="${docLink(d,p)}" target="_blank" rel="noopener">${esc(docName(d))}, hlm. ${p}</a>`).join('')}</div></div>`).join('');
-let ix;try{ix=await loadIx()}catch(e){if(seq===askSeq)out.innerHTML=faqHtml+'<div class="card">Data dokumen gagal dimuat. Periksa koneksi lalu coba lagi.</div>';return}
-if(seq!==askSeq)return;
-const keyDocs=new Set(LIB.docs.filter(d=>d.key).map(d=>ix.kb.docs.indexOf(d.id)));
-const res=search(ix,q,{k:8,perDoc:doc?8:3,docs:doc?[doc]:null,boost:keyDocs});
-const psg=res.length?`<div><h3 style="margin:6px 0 10px">Kutipan dari dokumen</h3><div style="display:grid;gap:10px">${res.map((r,n)=>`<div class="psg" id="psg${n+1}"><div class="h"><span><span class="n">${n+1}</span><b>${esc(docName(r.doc))}</b> <span class="note">· hlm. ${r.page}</span></span><a href="${docLink(r.doc,r.page)}" target="_blank" rel="noopener">Buka halaman ${r.page}</a></div><p>${mark(snippet(r.text,q,420),q)}</p></div>`).join('')}</div></div>`:'<div class="card">Tidak ada bagian dokumen yang cocok. Coba kata kunci lain, misalnya nama peraturan atau istilah teknisnya. Lihat juga <a href="#glosarium">glosarium</a>.</div>';
-const ai=await checkAI();if(seq!==askSeq)return;
-out.innerHTML=faqHtml+(ai&&res.length?'<div class="card ai" id="aiCard"><div class="lab">Jawaban AI dari dokumen</div><div class="body"><p class="note">Claude sedang menyusun jawaban dari kutipan…</p></div></div>':'')+psg;
-if(!ai||!res.length)return;
-try{const r=await fetch('api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q,doc:doc||undefined})});const j=await r.json().catch(()=>({}));
-if(seq!==askSeq)return;const card=$('aiCard');if(!card)return;
-if(!r.ok||!j.answer){card.querySelector('.body').innerHTML=`<p class="note">${esc(j.error||'AI tidak bisa menjawab saat ini.')} Kutipan di bawah tetap bisa dibaca.</p>`;return}
-card.querySelector('.body').innerHTML=mdLite(j.answer,j.sources||[]);
-if(j.sources?.length)card.insertAdjacentHTML('beforeend',`<div class="srcs">${j.sources.map(s=>`<a href="${s.url}" target="_blank" rel="noopener">[${s.n}] ${esc(s.title)}, hlm. ${s.page}</a>`).join('')}</div><p class="note" style="margin:8px 0 0">Dibuat AI dari kutipan dokumen. Cek pasal aslinya sebelum dipakai untuk keputusan.</p>`)}
-catch(e){const card=$('aiCard');if(card)card.querySelector('.body').innerHTML='<p class="note">Koneksi ke AI gagal. Kutipan di bawah tetap bisa dibaca.</p>'}}
-function openTanya(params){drawHist();checkAI();loadIx().catch(()=>{});
-libReady.then(()=>{const pd=params.get('doc');$('qdoc').value=pd&&BY[pd]?pd:'';
-const q=params.get('q');if(q){$('qin').value=q;ask()}else{$('qsug').hidden=false;$('qout').innerHTML='';$('qin').focus({preventScroll:true});if(params.get('doc'))$('qin').placeholder='Tanya isi '+docName(params.get('doc'))}})}
-
-/* ROUTER */
-const views=['beranda','modul','pustaka','tanya','glosarium','tes','nilai','aksi','jadwal'];
-function route(){const raw=location.hash.slice(1)||'beranda';const [h,qs]=raw.split('?');const params=new URLSearchParams(qs||'');let v=h,m=h.match(/^m([1-7])$/);if(m)v='detail';else if(!views.includes(h))v='beranda';
-document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=='v-'+v);
-document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(m?'modul':v)));
-if(m)openM(+m[1]);if(v==='beranda'){renderProg();renderHome()}if(v==='pustaka')libReady.then(()=>{if(params.get('m')){$('lm').value=params.get('m')}libView('List');renderLib(params.get('doc'))});if(v==='tanya')openTanya(params);if(v==='glosarium')renderGlos();if(v==='tes')drawTest();if(v==='nilai')drawSA();if(v==='aksi')drawAP();if(!params.get('doc')||v!=='pustaka')scrollTo({top:0})}
-addEventListener('hashchange',route);route();
-}
-</script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="assets/app.js"></script>
 </body>
 </html>
