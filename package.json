@@ -1,0 +1,15 @@
+{
+  "name": "gief-platform",
+  "private": true,
+  "type": "module",
+  "description": "Platform belajar Green Industrial Estate Framework (GIEF)",
+  "scripts": {
+    "build:kb": "python3 scripts/build_kb.py"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

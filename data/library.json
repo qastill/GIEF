@@ -1,0 +1,615 @@
+{
+ "categories": [
+  [
+   "kawasan",
+   "Kawasan industri dan perindustrian"
+  ],
+  [
+   "lingkungan",
+   "Lingkungan hidup: air, limbah, PROPER"
+  ],
+  [
+   "energi",
+   "Energi dan emisi"
+  ],
+  [
+   "bangunan",
+   "Bangunan gedung hijau"
+  ],
+  [
+   "sosial",
+   "K3, ketenagakerjaan, dan badan usaha"
+  ],
+  [
+   "pelaporan",
+   "Keuangan berkelanjutan dan pelaporan"
+  ],
+  [
+   "internasional",
+   "Referensi dan studi kasus internasional"
+  ],
+  [
+   "pelatihan",
+   "Dokumen pelatihan"
+  ]
+ ],
+ "docs": [
+  {
+   "id": "permenperin-26-2025",
+   "cat": "kawasan",
+   "type": "Peraturan Menteri",
+   "year": 2025,
+   "short": "Permenperin 26/2025",
+   "title": "Permenperin No. 26 Tahun 2025 tentang Standar Kawasan Industri dan Akreditasi Kawasan Industri",
+   "issuer": "Kementerian Perindustrian",
+   "lang": "ID",
+   "modules": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "key": true,
+   "summary": "Pijakan utama GIEF di Indonesia. Mengatur standar kawasan industri dalam tiga aspek (infrastruktur, pengelolaan lingkungan, manajemen dan layanan) beserta indikator bernilai 1 sampai 3, misalnya daur ulang air, RTH, pemantauan emisi, dan jaringan energi terbarukan, serta tata cara akreditasi kawasan.",
+   "url": "/Working%20Documents/01%20Regulasi%20%28PDF%20asli%2C%20beri%20nama%20sesuai%20nomor%20peraturan%29/A.%20Kawasan%20Industri%20dan%20Perindustrian/Permenperin%2026-2025%20-%20Standar%20dan%20Akreditasi%20Kawasan%20Industri.pdf",
+   "file": "Permenperin 26-2025 - Standar dan Akreditasi Kawasan Industri.pdf",
+   "pages": 64,
+   "bytes": 1939953,
+   "chunks": 117
+  },
+  {
+   "id": "pp-20-2024",
+   "cat": "kawasan",
+   "type": "Peraturan Pemerintah",
+   "year": 2024,
+   "short": "PP 20/2024",
+   "title": "PP No. 20 Tahun 2024 tentang Perwilayahan Industri",
+   "issuer": "Pemerintah RI",
+   "lang": "ID",
+   "modules": [
+    1
+   ],
+   "key": false,
+   "summary": "Menggantikan PP 142/2015 tentang Kawasan Industri. Mengatur perwilayahan industri, pembangunan dan pengelolaan kawasan industri, kewajiban perusahaan kawasan, serta menjadi dasar Permenperin 26/2025 tentang standar dan akreditasi.",
+   "url": "/Working%20Documents/01%20Regulasi%20%28PDF%20asli%2C%20beri%20nama%20sesuai%20nomor%20peraturan%29/A.%20Kawasan%20Industri%20dan%20Perindustrian/PP%2020-2024%20-%20Perwilayahan%20Industri%20dan%20Kawasan%20Industri.pdf",
+   "file": "PP 20-2024 - Perwilayahan Industri dan Kawasan Industri.pdf",
+   "pages": 90,
+   "bytes": 7395917,
+   "chunks": 130
+  },
+  {
+   "id": "uu-3-2014",
+   "cat": "kawasan",
+   "type": "Undang-Undang",
+   "year": 2014,
+   "short": "UU 3/2014",
+   "title": "UU No. 3 Tahun 2014 tentang Perindustrian",
+   "issuer": "DPR dan Presiden RI",
+   "lang": "ID",
+   "modules": [
+    1
+   ],
+   "key": false,
+   "summary": "Undang-undang induk perindustrian. Memuat kewajiban industri berlokasi di kawasan industri, konsep industri hijau, standar industri hijau, serta peran pemerintah dalam pembangunan sarana dan prasarana industri.",
+   "url": "/Working%20Documents/01%20Regulasi%20%28PDF%20asli%2C%20beri%20nama%20sesuai%20nomor%20peraturan%29/A.%20Kawasan%20Industri%20dan%20Perindustrian/UU%2003-2014%20-%20Perindustrian.pdf",
+   "file": "UU 03-2014 - Perindustrian.pdf",
+   "pages": 85,
+   "bytes": 510230,
+   "chunks": 153
+  },
+  {
+   "id": "permenlh-5-2014",
+   "cat": "lingkungan",
+   "type": "Peraturan Menteri",
+   "year": 2014,
+   "short": "Permen LH 5/2014",
+   "title": "Permen LH No. 5 Tahun 2014 tentang Baku Mutu Air Limbah",
+   "issuer": "Kementerian Lingkungan Hidup",
+   "lang": "ID",
+   "modules": [
+    3
+   ],
+   "key": false,
+   "summary": "Menetapkan baku mutu air limbah untuk berbagai jenis industri dan kegiatan, termasuk kawasan industri. Rujukan batas parameter seperti pH, BOD, COD, TSS, dan amonia sebelum air limbah dibuang.",
+   "url": "/Working%20Documents/01%20Regulasi%20%28PDF%20asli%2C%20beri%20nama%20sesuai%20nomor%20peraturan%29/B.%20Lingkungan%20Hidup%20%28limbah%2C%20air%20limbah%2C%20PROPER%29/Permen%20LH%2005-2014%20-%20Baku%20Mutu%20Air%20Limbah.pdf",
+   "file": "Permen LH 05-2014 - Baku Mutu Air Limbah.pdf",
+   "pages": 83,
+   "bytes": 1647870,
+   "chunks": 128
+  },
+  {
+   "id": "permenlhk-p16-2019",
+   "cat": "lingkungan",
+   "type": "Peraturan Menteri",
+   "year": 2019,
+   "short": "Permen LHK P.16/2019",
+   "title": "Permen LHK No. P.16/MENLHK/SETJEN/KUM.1/4/2019 tentang Perubahan Kedua atas Permen LH 5/2014 tentang Baku Mutu Air Limbah",
+   "issuer": "Kementerian LHK",
+   "lang": "ID",
+   "modules": [
+    3
+   ],
+   "key": false,
+   "summary": "Perubahan kedua baku mutu air limbah, khususnya untuk industri tekstil. Dibaca bersama Permen LH 5/2014.",
+   "url": "/Working%20Documents/01%20Regulasi%20%28PDF%20asli%2C%20beri%20nama%20sesuai%20nomor%20peraturan%29/B.%20Lingkungan%20Hidup%20%28limbah%2C%20air%20limbah%2C%20PROPER%29/Permen%20LHK%20P.16-2019%20-%20Perubahan%20Baku%20Mutu%20Air%20Limbah.pdf",
+   "file": "Permen LHK P.16-2019 - Perubahan Baku Mutu Air Limbah.pdf",
+   "pages": 8,
+   "bytes": 113301,
+   "chunks": 9
+  },
+  {
+   "id": "permenlhk-6-2021",
+   "cat": "lingkungan",
+   "type": "Peraturan Menteri",
+   "year": 2021,
+   "short": "Permen LHK 6/2021",
+   "title": "Permen LHK No. 6 Tahun 2021 tentang Tata Cara dan Persyaratan Pengelolaan Limbah B3",
+   "issuer": "Kementerian LHK",
+   "lang": "ID",
+   "modules": [
+    4
+   ],
+   "key": false,
+   "summary": "Aturan teknis pengelolaan limbah bahan berbahaya dan beracun: pengurangan, penyimpanan, pengumpulan, pengangkutan, pemanfaatan, pengolahan, dan penimbunan, termasuk persyaratan tempat penyimpanan sementara.",
+   "url": "/Working%20Documents/01%20Regulasi%20%28PDF%20asli%2C%20beri%20nama%20sesuai%20nomor%20peraturan%29/B.%20Lingkungan%20Hidup%20%28limbah%2C%20air%20limbah%2C%20PROPER%29/Permen%20LHK%2006-2021%20-%20Pengelolaan%20Limbah%20B3.pdf",
+   "file": "Permen LHK 06-2021 - Pengelolaan Limbah B3.pdf",
+   "pages": 301,
+   "bytes": 2996004,
+   "chunks": 574
+  },
+  {
+   "id": "permenlh-7-2025",
+   "cat": "lingkungan",
+   "type": "Peraturan Menteri",
+   "year": 2025,
+   "short": "Permen LH 7/2025 (PROPER)",
+   "title": "Permen LH/Kepala BPLH No. 7 Tahun 2025 tentang Program Penilaian Peringkat Kinerja Perusahaan dalam Pengelolaan Lingkungan Hidup (PROPER)",
+   "issuer": "Kementerian LH/BPLH",
+   "lang": "ID",
+   "modules": [
+    3,
+    4,
+    6,
+    7
+   ],
+   "key": false,
+   "summary": "Aturan PROPER terbaru yang menggantikan Permen LHK 1/2021. Memuat kriteria penilaian ketaatan dan beyond compliance (efisiensi energi, air, limbah, pengurangan emisi, pemberdayaan masyarakat) serta peringkat emas, hijau, biru, merah, dan hitam.",
+   "url": "/Working%20Documents/01%20Regulasi%20%28PDF%20asli%2C%20beri%20nama%20sesuai%20nomor%20peraturan%29/B.%20Lingkungan%20Hidup%20%28limbah%2C%20air%20limbah%2C%20PROPER%29/Permen%20LH%2007-2025%20-%20PROPER%20Peringkat%20Kinerja%20Lingkungan%20Perusahaan.pdf",
+   "file": "Permen LH 07-2025 - PROPER Peringkat Kinerja Lingkungan Perusahaan.pdf",
+   "pages": 278,
+   "bytes": 5221722,
+   "chunks": 650
+  },
+  {
+   "id": "uu-18-2008",
+   "cat": "lingkungan",
+   "type": "Undang-Undang",
+   "year": 2008,
+   "short": "UU 18/2008",
+   "title": "UU No. 18 Tahun 2008 tentang Pengelolaan Sampah",
+   "issuer": "DPR dan Presiden RI",
+   "lang": "ID",
+   "modules": [
+    4
+   ],
+   "key": false,
+   "summary": "Dasar hukum pengelolaan sampah: pengurangan dan penanganan sampah, kewajiban pengelola kawasan industri menyediakan fasilitas pemilahan, serta peran masyarakat dan dunia usaha.",
+   "url": "/Working%20Documents/UU%2018%20Tahun%202008.pdf",
+   "file": "UU 18 Tahun 2008.pdf",
+   "pages": 37,
+   "bytes": 206957,
+   "chunks": 62
+  },
+  {
+   "id": "uu-17-2019",
+   "cat": "lingkungan",
+   "type": "Undang-Undang",
+   "year": 2019,
+   "short": "UU 17/2019",
+   "title": "UU No. 17 Tahun 2019 tentang Sumber Daya Air",
+   "issuer": "DPR dan Presiden RI",
+   "lang": "ID",
+   "modules": [
+    3
+   ],
+   "key": false,
+   "summary": "Mengatur pengelolaan sumber daya air, hak guna air, dan perizinan penggunaan air untuk kebutuhan usaha, termasuk air tanah dan air permukaan.",
+   "url": "/Working%20Documents/uu17-2019bt.pdf",
+   "file": "uu17-2019bt.pdf",
+   "pages": 54,
+   "bytes": 760533,
+   "chunks": 105
+  },
+  {
+   "id": "pp-33-2023",
+   "cat": "energi",
+   "type": "Peraturan Pemerintah",
+   "year": 2023,
+   "short": "PP 33/2023",
+   "title": "PP No. 33 Tahun 2023 tentang Konservasi Energi",
+   "issuer": "Pemerintah RI",
+   "lang": "ID",
+   "modules": [
+    2
+   ],
+   "key": false,
+   "summary": "Menggantikan PP 70/2009. Mewajibkan manajemen energi bagi pengguna energi besar (termasuk industri), dengan manajer energi, audit energi, dan pelaporan, serta mengatur jasa konservasi energi.",
+   "url": "/Working%20Documents/Peraturan%20Pemerintah%20Nomor%2033%20Tahun%202023.pdf",
+   "file": "Peraturan Pemerintah Nomor 33 Tahun 2023.pdf",
+   "pages": 40,
+   "bytes": 2313990,
+   "chunks": 68
+  },
+  {
+   "id": "permenesdm-2-2024",
+   "cat": "energi",
+   "type": "Peraturan Menteri",
+   "year": 2024,
+   "short": "Permen ESDM 2/2024",
+   "title": "Permen ESDM No. 2 Tahun 2024 tentang PLTS Atap yang Terhubung pada Jaringan Pemegang IUPTLU",
+   "issuer": "Kementerian ESDM",
+   "lang": "ID",
+   "modules": [
+    2
+   ],
+   "key": false,
+   "summary": "Aturan PLTS atap terbaru: menghapus batas kapasitas dan biaya kapasitas, tetapi kelebihan listrik yang diekspor ke jaringan tidak lagi mengurangi tagihan. Memperkenalkan kuota pengembangan PLTS atap per sistem.",
+   "url": "/Working%20Documents/Permen%20ESDM%20Nomor%202%20Tahun%202024.pdf",
+   "file": "Permen ESDM Nomor 2 Tahun 2024.pdf",
+   "pages": 35,
+   "bytes": 2030645,
+   "chunks": 69
+  },
+  {
+   "id": "perpres-112-2022",
+   "cat": "energi",
+   "type": "Peraturan Presiden",
+   "year": 2022,
+   "short": "Perpres 112/2022",
+   "title": "Perpres No. 112 Tahun 2022 tentang Percepatan Pengembangan Energi Terbarukan untuk Penyediaan Tenaga Listrik",
+   "issuer": "Presiden RI",
+   "lang": "ID",
+   "modules": [
+    2
+   ],
+   "key": false,
+   "summary": "Mengatur harga pembelian listrik dari energi terbarukan oleh PLN dan rencana penghentian bertahap PLTU batu bara, dengan pengecualian PLTU yang terintegrasi dengan industri dalam kondisi tertentu.",
+   "url": "/Working%20Documents/Salinan%2BPerpres%2BNomor%2B112%2BTahun%2B2022.pdf",
+   "file": "Salinan+Perpres+Nomor+112+Tahun+2022.pdf",
+   "pages": 37,
+   "bytes": 4680094,
+   "chunks": 75
+  },
+  {
+   "id": "pedoman-grk-esdm",
+   "cat": "energi",
+   "type": "Pedoman",
+   "year": 2018,
+   "short": "Pedoman GRK Ketenagalistrikan",
+   "title": "Pedoman Penghitungan dan Pelaporan Inventarisasi Gas Rumah Kaca Bidang Energi, Sub Bidang Ketenagalistrikan",
+   "issuer": "Ditjen Ketenagalistrikan, Kementerian ESDM",
+   "lang": "ID",
+   "modules": [
+    2,
+    6
+   ],
+   "key": false,
+   "summary": "Cara menghitung emisi gas rumah kaca dari pembangkit listrik: data aktivitas, faktor emisi, tier perhitungan, dan format pelaporan. Berguna untuk menghitung emisi listrik dan pembangkit captive di kawasan.",
+   "url": "/Working%20Documents/Pedoman%20ESDM%202019%20-%20Cara%20Hitung%20Emisi%20GRK%20Pembangkit%20Listrik.pdf",
+   "file": "Pedoman ESDM 2019 - Cara Hitung Emisi GRK Pembangkit Listrik.pdf",
+   "pages": 136,
+   "bytes": 6509751,
+   "chunks": 203
+  },
+  {
+   "id": "permenpupr-21-2021",
+   "cat": "bangunan",
+   "type": "Peraturan Menteri",
+   "year": 2021,
+   "short": "Permen PUPR 21/2021",
+   "title": "Permen PUPR No. 21 Tahun 2021 tentang Penilaian Kinerja Bangunan Gedung Hijau",
+   "issuer": "Kementerian PUPR",
+   "lang": "ID",
+   "modules": [
+    5
+   ],
+   "key": false,
+   "summary": "Batang tubuh aturan Bangunan Gedung Hijau (BGH): kategori wajib dan disarankan, tahapan penilaian dari perencanaan sampai pembongkaran, dan sertifikat BGH.",
+   "url": "/Working%20Documents/01%20Regulasi%20%28PDF%20asli%2C%20beri%20nama%20sesuai%20nomor%20peraturan%29/C.%20Bangunan%20Gedung%20Hijau/Permen%20PUPR%2021-2021%20-%20Penilaian%20Kinerja%20Bangunan%20Gedung%20Hijau.pdf",
+   "file": "Permen PUPR 21-2021 - Penilaian Kinerja Bangunan Gedung Hijau.pdf",
+   "pages": 297,
+   "bytes": 2049590,
+   "chunks": 555
+  },
+  {
+   "id": "permenpupr-21-2021-lampiran",
+   "cat": "bangunan",
+   "type": "Lampiran Peraturan",
+   "year": 2021,
+   "short": "Lampiran Permen PUPR 21/2021",
+   "title": "Lampiran Permen PUPR No. 21 Tahun 2021: Kriteria dan Daftar Simak Penilaian Bangunan Gedung Hijau",
+   "issuer": "Kementerian PUPR",
+   "lang": "ID",
+   "modules": [
+    5
+   ],
+   "key": false,
+   "summary": "Daftar simak teknis BGH per kelas bangunan: efisiensi energi, efisiensi air, kualitas udara dalam ruang, material ramah lingkungan, pengelolaan sampah dan air limbah, serta pengelolaan tapak.",
+   "url": "/Working%20Documents/Permen%20PUPR%2021-2021%20-%20Lampiran%20%28Kriteria%20Penilaian%20Bangunan%20Gedung%20Hijau%29.pdf",
+   "file": "Permen PUPR 21-2021 - Lampiran (Kriteria Penilaian Bangunan Gedung Hijau).pdf",
+   "pages": 255,
+   "bytes": 2713625,
+   "chunks": 475
+  },
+  {
+   "id": "pp-50-2012",
+   "cat": "sosial",
+   "type": "Peraturan Pemerintah",
+   "year": 2012,
+   "short": "PP 50/2012",
+   "title": "PP No. 50 Tahun 2012 tentang Penerapan Sistem Manajemen Keselamatan dan Kesehatan Kerja (SMK3)",
+   "issuer": "Pemerintah RI",
+   "lang": "ID",
+   "modules": [
+    7
+   ],
+   "key": false,
+   "summary": "Kewajiban SMK3 bagi perusahaan dengan minimal 100 pekerja atau berpotensi bahaya tinggi. Lampirannya memuat kriteria audit SMK3 yang bisa dipakai pengelola kawasan.",
+   "url": "/Working%20Documents/01%20Regulasi%20%28PDF%20asli%2C%20beri%20nama%20sesuai%20nomor%20peraturan%29/D.%20K3%20dan%20Badan%20Usaha/PP%2050-2012%20-%20Sistem%20Manajemen%20K3%20SMK3.pdf",
+   "file": "PP 50-2012 - Sistem Manajemen K3 SMK3.pdf",
+   "pages": 80,
+   "bytes": 481436,
+   "chunks": 104
+  },
+  {
+   "id": "uu-40-2007",
+   "cat": "sosial",
+   "type": "Undang-Undang",
+   "year": 2007,
+   "short": "UU 40/2007",
+   "title": "UU No. 40 Tahun 2007 tentang Perseroan Terbatas",
+   "issuer": "DPR dan Presiden RI",
+   "lang": "ID",
+   "modules": [
+    7
+   ],
+   "key": false,
+   "summary": "Undang-undang perseroan. Pasal 74 mewajibkan perseroan yang usahanya berkaitan dengan sumber daya alam melaksanakan Tanggung Jawab Sosial dan Lingkungan (TJSL).",
+   "url": "/Working%20Documents/01%20Regulasi%20%28PDF%20asli%2C%20beri%20nama%20sesuai%20nomor%20peraturan%29/D.%20K3%20dan%20Badan%20Usaha/UU%2040-2007%20-%20Perseroan%20Terbatas%20dan%20Kewajiban%20CSR-TJSL.pdf",
+   "file": "UU 40-2007 - Perseroan Terbatas dan Kewajiban CSR-TJSL.pdf",
+   "pages": 140,
+   "bytes": 596665,
+   "chunks": 273
+  },
+  {
+   "id": "pojk-51-2017",
+   "cat": "pelaporan",
+   "type": "Peraturan OJK",
+   "year": 2017,
+   "short": "POJK 51/2017",
+   "title": "POJK No. 51/POJK.03/2017 tentang Penerapan Keuangan Berkelanjutan bagi Lembaga Jasa Keuangan, Emiten, dan Perusahaan Publik",
+   "issuer": "Otoritas Jasa Keuangan",
+   "lang": "ID",
+   "modules": [
+    6
+   ],
+   "key": false,
+   "summary": "Mewajibkan lembaga jasa keuangan, emiten, dan perusahaan publik menerbitkan laporan keberlanjutan. Lampirannya memuat bentuk dan isi laporan keberlanjutan.",
+   "url": "/Working%20Documents/SAL%20POJK%2051%20-%20keuangan%20berkelanjutan.pdf",
+   "file": "SAL POJK 51 - keuangan berkelanjutan.pdf",
+   "pages": 15,
+   "bytes": 138547,
+   "chunks": 25
+  },
+  {
+   "id": "peta-jalan-spk",
+   "cat": "pelaporan",
+   "type": "Peta jalan",
+   "year": 2024,
+   "short": "Peta Jalan SPK (IAI 2024)",
+   "title": "Peta Jalan Standar Pengungkapan Keberlanjutan (SPK) Indonesia",
+   "issuer": "Ikatan Akuntan Indonesia",
+   "lang": "ID",
+   "modules": [
+    6
+   ],
+   "key": false,
+   "summary": "Rencana IAI mengadopsi standar ISSB (IFRS S1 dan S2) menjadi Standar Pengungkapan Keberlanjutan Indonesia, termasuk tahapan penerapan dan kebutuhan ekosistem pelaporan.",
+   "url": "/Working%20Documents/Peta%20Jalan%20SPK.pdf",
+   "file": "Peta Jalan SPK.pdf",
+   "pages": 20,
+   "bytes": 3501792,
+   "chunks": 53
+  },
+  {
+   "id": "kija-ar-sr-2023",
+   "cat": "pelaporan",
+   "type": "Laporan perusahaan",
+   "year": 2023,
+   "short": "Laporan Tahunan & Keberlanjutan KIJA 2023",
+   "title": "Laporan Tahunan dan Laporan Keberlanjutan 2023 PT Kawasan Industri Jababeka Tbk",
+   "issuer": "PT Kawasan Industri Jababeka Tbk",
+   "lang": "ID",
+   "modules": [
+    6
+   ],
+   "key": false,
+   "summary": "Contoh nyata laporan tahunan sekaligus laporan keberlanjutan pengelola kawasan industri yang tercatat di bursa. Berguna sebagai contoh struktur laporan, indikator, dan pengungkapan sesuai POJK 51/2017.",
+   "url": "/AR-SR-2023-KIJA.pdf",
+   "file": "AR-SR-2023-KIJA.pdf",
+   "pages": 432,
+   "bytes": 19488885,
+   "chunks": 1453
+  },
+  {
+   "id": "eip-framework-2021",
+   "cat": "internasional",
+   "type": "Kerangka",
+   "year": 2021,
+   "short": "International EIP Framework v2.0",
+   "title": "An International Framework for Eco-Industrial Parks, Version 2.0",
+   "issuer": "World Bank, UNIDO, GIZ",
+   "lang": "EN",
+   "modules": [
+    1,
+    4,
+    7
+   ],
+   "key": true,
+   "summary": "Kerangka acuan internasional eco-industrial park. Mendefinisikan prasyarat dan indikator kinerja di empat kategori: manajemen kawasan, lingkungan, sosial, dan ekonomi. Ini sumber empat aspek penilaian GIEF.",
+   "url": "/Working%20Documents/World%20Bank-UNIDO-GIZ%202021%20-%20Kerangka%20Internasional%20Eco-Industrial%20Park%20v2.0.pdf",
+   "file": "World Bank-UNIDO-GIZ 2021 - Kerangka Internasional Eco-Industrial Park v2.0.pdf",
+   "pages": 88,
+   "bytes": 5402428,
+   "chunks": 270
+  },
+  {
+   "id": "wb-eip-2025",
+   "cat": "internasional",
+   "type": "Laporan",
+   "year": 2025,
+   "short": "World Bank 2025: Leveraging EIPs",
+   "title": "Leveraging Eco-Industrial Parks for a Sustainable Transition of Industries",
+   "issuer": "World Bank",
+   "lang": "EN",
+   "modules": [
+    1,
+    2
+   ],
+   "key": false,
+   "summary": "Laporan Bank Dunia (Mei 2025) tentang peran eco-industrial park dalam transisi industri: tekanan pasar seperti CBAM dan ESG, layanan bersama energi terbarukan dan air, model pembiayaan, serta contoh dari berbagai negara.",
+   "url": "/Working%20Documents/P179257-6da51be4-c3aa-4c36-820e-bede678ffd62.pdf",
+   "file": "P179257-6da51be4-c3aa-4c36-820e-bede678ffd62.pdf",
+   "pages": 62,
+   "bytes": 1547212,
+   "chunks": 260
+  },
+  {
+   "id": "geipp-evaluasi-2024",
+   "cat": "internasional",
+   "type": "Evaluasi",
+   "year": 2024,
+   "short": "Evaluasi GEIPP (UNIDO 2024)",
+   "title": "Independent Terminal Evaluation of the Global Eco-Industrial Parks Programme (GEIPP)",
+   "issuer": "UNIDO",
+   "lang": "EN",
+   "modules": [
+    1
+   ],
+   "key": false,
+   "summary": "Evaluasi independen fase I GEIPP (2019-2023) di tujuh negara termasuk Indonesia: relevansi, efektivitas, efisiensi, keberlanjutan hasil, dan rekomendasi.",
+   "url": "/Working%20Documents/UNIDO%20-%20Laporan%20Evaluasi%20Program%20Global%20Eco-Industrial%20Park%20%28GEIPP%29.pdf",
+   "file": "UNIDO - Laporan Evaluasi Program Global Eco-Industrial Park (GEIPP).pdf",
+   "pages": 219,
+   "bytes": 3991186,
+   "chunks": 621
+  },
+  {
+   "id": "geipp-pelajaran-5",
+   "cat": "internasional",
+   "type": "Pelajaran program",
+   "year": 2024,
+   "short": "GEIPP: Pelajaran kebijakan",
+   "title": "Results and Lessons Learnt from the Policy Dimension to Support the Transformation to Eco-Industrial Parks of GEIPP Phase I",
+   "issuer": "UNIDO",
+   "lang": "EN",
+   "modules": [
+    1
+   ],
+   "key": false,
+   "summary": "Pelajaran dari dukungan kebijakan EIP di tujuh negara: bagaimana EIP masuk ke regulasi nasional, insentif, dan kelembagaan. Relevan untuk memahami arah GIEF nasional.",
+   "url": "/Working%20Documents/UNIDO%20GEIPP%20-%20Pelajaran%205%20Kebijakan%20Pendukung%20Eco-Industrial%20Park.pdf",
+   "file": "UNIDO GEIPP - Pelajaran 5 Kebijakan Pendukung Eco-Industrial Park.pdf",
+   "pages": 61,
+   "bytes": 1315333,
+   "chunks": 144
+  },
+  {
+   "id": "geipp-pelajaran-6",
+   "cat": "internasional",
+   "type": "Pelajaran program",
+   "year": 2024,
+   "short": "GEIPP: Hasil 21 kawasan prioritas",
+   "title": "Results and Lessons Learnt from the Transformation to Eco-Industrial Parks of GEIPP Phase I Priority Parks",
+   "issuer": "UNIDO",
+   "lang": "EN",
+   "modules": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "key": false,
+   "summary": "Hasil pendampingan teknis 21 kawasan industri di tujuh negara: analisis peluang EIP, efisiensi sumber daya, simbiosis industri, energi, air, dan pelajaran penerapannya.",
+   "url": "/Working%20Documents/UNIDO%20GEIPP%20-%20Pelajaran%206%20Hasil%20Program%20Fase%20I.pdf",
+   "file": "UNIDO GEIPP - Pelajaran 6 Hasil Program Fase I.pdf",
+   "pages": 221,
+   "bytes": 8370466,
+   "chunks": 503
+  },
+  {
+   "id": "gggi-korea-2017",
+   "cat": "internasional",
+   "type": "Studi kasus",
+   "year": 2017,
+   "short": "Studi kasus Korea Selatan (GGGI 2017)",
+   "title": "Greening Industrial Parks: A Case Study on South Korea's Eco-Industrial Park Program",
+   "issuer": "Global Green Growth Institute",
+   "lang": "EN",
+   "modules": [
+    1,
+    4
+   ],
+   "key": false,
+   "summary": "Program EIP nasional Korea Selatan sejak 2005 yang difasilitasi KICOX: jejaring simbiosis industri, contoh Ulsan, pendanaan, hasil ekonomi dan lingkungan.",
+   "url": "/Working%20Documents/Korea%20Selatan%20-%20Program%20Eco-Industrial%20Park%20%28GGGI%202017%29.pdf",
+   "file": "Korea Selatan - Program Eco-Industrial Park (GGGI 2017).pdf",
+   "pages": 22,
+   "bytes": 1166489,
+   "chunks": 50
+  },
+  {
+   "id": "vietnam-eip",
+   "cat": "internasional",
+   "type": "Ringkasan kebijakan",
+   "year": 2022,
+   "short": "Vietnam: tonggak kebijakan EIP",
+   "title": "GEIPP Viet Nam: Policy Milestones 2018-2022",
+   "issuer": "UNIDO",
+   "lang": "EN",
+   "modules": [
+    1
+   ],
+   "key": false,
+   "summary": "Lini masa kebijakan EIP Vietnam: Dekrit 82/2018 dan Dekrit 35/2022 tentang kawasan industri, kelompok kerja antar-kementerian, dan uji indikator EIP nasional.",
+   "url": "/Working%20Documents/Vietnam%20-%20Tonggak%20Kebijakan%20Eco-Industrial%20Park%20%28UNIDO%29.pdf",
+   "file": "Vietnam - Tonggak Kebijakan Eco-Industrial Park (UNIDO).pdf",
+   "pages": 2,
+   "bytes": 1098635,
+   "chunks": 8
+  },
+  {
+   "id": "dced-indonesia-2025",
+   "cat": "internasional",
+   "type": "Studi kasus",
+   "year": 2025,
+   "short": "GEIPP Indonesia (DCED 2025)",
+   "title": "Global Eco-Industrial Park Programme: Focus on Indonesia",
+   "issuer": "DCED",
+   "lang": "EN",
+   "modules": [
+    1
+   ],
+   "key": false,
+   "summary": "Ringkasan dukungan donor (UNIDO, SECO) untuk EIP di Indonesia: fase I 2018-2023 dan fase II 2024-2028, kawasan percontohan, dan hubungannya dengan kebijakan industri hijau.",
+   "url": "/Working%20Documents/Indonesia%20-%20Program%20GEIPP%20dan%20Kebijakan%20Industri%20Hijau%20%28DCED%202025%29.pdf",
+   "file": "Indonesia - Program GEIPP dan Kebijakan Industri Hijau (DCED 2025).pdf",
+   "pages": 7,
+   "bytes": 339135,
+   "chunks": 17
+  }
+ ]
+}
