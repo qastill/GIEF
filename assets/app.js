@@ -3,6 +3,7 @@ import { FAQ, GLOSSARY, REG_MAP, SUGGEST } from './content.js';
 import { TEST, TYPES } from './tests.js';
 import { extendQuiz } from './quizmore.js';
 import { CASES } from './cases.js';
+import { KREG, KCORE } from './knowledge.js';
 import { tokens, buildIndex, search, snippet, highlightTerms } from './search.js';
 
 extendQuiz(M);
@@ -43,6 +44,9 @@ const P = {
   refresh: '<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/>',
   money: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/>',
   map: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  list: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',
+  alert: '<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
 };
 const ic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${P[n] || ''}</svg>`;
 const fillIcons = (root = document) => root.querySelectorAll('i[data-i]').forEach(e => { e.outerHTML = ic(e.dataset.i); });
@@ -183,10 +187,9 @@ function go(n, dir = 1) {
 }
 $('slide').addEventListener('click', e => {
   if (e.target.closest('a')) return;
-  const cs = e.target.closest('[data-case]'), rg = e.target.closest('[data-reg]'), co = e.target.closest('[data-core]');
+  const cs = e.target.closest('[data-case]'), mi = e.target.closest('[data-mi]');
   if (cs) return caseDetail(CASES[cur.id][+cs.dataset.case]);
-  if (rg) return regDetail(cur.reg[+rg.dataset.reg]);
-  if (co) return coreDetail(cur.core[+co.dataset.core], +co.dataset.core);
+  if (mi) return mdPick(+mi.dataset.mi);
   const b = e.target.closest('.saq .vopt'); if (!b) return; const q = b.closest('.saq');
   SV[q.dataset.k] = +b.dataset.v; store.set('sa', SV);
   q.querySelectorAll('.vopt').forEach(x => x.classList.toggle('sel', x === b)); toast('Tersimpan di Self Assessment');
@@ -198,17 +201,46 @@ addEventListener('keydown', e => {
   if ($('v-detail').hidden || /input|select|textarea/i.test(document.activeElement?.tagName || '')) return;
   if (e.key === 'ArrowRight' && si < 6) go(si + 1, 1); if (e.key === 'ArrowLeft' && si > 0) go(si - 1, -1);
 });
+/* ---------- regulasi & konsep: daftar di kiri, penjelasan di kanan ---------- */
+let mdKind = 'reg'; const mdIdx = { reg: {}, core: {} };
+const mdList = (items, kind) => `<div class="md-list" role="tablist">${items.map(([t, s], i) => `<button class="md-it${i === (mdIdx[mdKind][cur.id] || 0) ? ' on' : ''}" data-mi="${i}" role="tab" style="animation-delay:${i * .05}s"><span class="md-n">${kind === 'num' ? i + 1 : ic('scale')}</span><span class="md-tx"><b>${esc(t)}</b><span>${esc(s)}</span></span>${ic('right')}</button>`).join('')}</div>`;
+const srcChips = src => src.map(([d, p]) => BY[d] ? `<a class="chip" href="${docLink(d, p)}" target="_blank" rel="noopener">${ic('ext')}${esc(docName(d))}, hlm. ${p}</a>` : '').join('');
+function regPanel(i) {
+  const [name, short] = cur.reg[i], r = (KREG[cur.id] || [])[i] || { f: name, what: short, pts: [], duty: [], src: [] };
+  const d = docForReg(name), doc = d && BY[d];
+  return `<div class="mp-head"><span class="mico" style="background:var(--g)">${ic('scale')}</span><div><h3>${esc(name)}</h3><span class="sub">${esc(r.f)}</span></div></div>
+  <div class="mp-what"><span class="lab">${ic('target')} Mengatur apa</span><p>${esc(r.what)}</p></div>
+  <div class="mp-grid"><div class="mp-box"><h4>${ic('list')} Poin penting</h4><ul>${r.pts.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+  <div class="mp-box duty"><h4>${ic('flag')} Yang harus dilakukan pengelola kawasan</h4><ul>${r.duty.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>
+  ${r.risk ? `<div class="mp-risk">${ic('alert')}<span>${esc(r.risk)}</span></div>` : ''}
+  <div class="dsrc">${srcChips(r.src)}${doc ? `<a class="chip" href="#tanya?doc=${d}">${ic('chat')}Tanya isinya</a><a class="chip" href="${doc.url}" download="${esc(doc.file)}">${ic('download')}Unduh PDF</a>` : '<span class="note">Belum ada di perpustakaan. Cari salinan resmi di JDIH instansi penerbit.</span>'}</div>`;
+}
+function corePanel(i) {
+  const c = (KCORE[cur.id] || [])[i]; if (!c) return '';
+  return `<div class="mp-head"><span class="numc" style="--c:${MI[cur.id][1]};width:44px;height:44px;font-size:1.1rem">${i + 1}</span><div><h3>${esc(c.t)}</h3><span class="sub">${esc(c.s)}</span></div></div>
+  <div class="mp-what"><span class="lab">${ic('bulb')} Mengapa penting</span><p>${esc(c.why)}</p></div>
+  <div class="mp-box"><h4>${ic('flag')} Cara menerapkan</h4><ol class="steps">${c.how.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
+  <div class="mp-ind"><h4>${ic('chart')} Indikator untuk mengukur</h4>
+  <div class="ind-wrap"><table class="t ind"><thead><tr><th>Indikator</th><th>Cara hitung</th><th>Satuan</th><th>Acuan atau skor</th><th>Data dan frekuensi</th></tr></thead><tbody>${c.ind.map(r => `<tr>${r.map((x, j) => `<td data-h="${['Indikator', 'Cara hitung', 'Satuan', 'Acuan atau skor', 'Data dan frekuensi'][j]}">${j === 0 ? `<b>${esc(x)}</b>` : esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>
+  ${c.src.some(([d]) => BY[d]) ? `<div class="dsrc">${srcChips(c.src)}</div>` : ''}`;
+}
+function mdPick(i) {
+  mdIdx[mdKind][cur.id] = i;
+  document.querySelectorAll('#slide .md-it').forEach((b, j) => b.classList.toggle('on', j === i));
+  const p = $('mdP'); p.innerHTML = mdKind === 'reg' ? regPanel(i) : corePanel(i); fillIcons(p);
+  p.classList.remove('flash'); void p.offsetWidth; p.classList.add('flash');
+  if (innerWidth < 760) p.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
 const lst = (a, icn) => a.map((t, i) => `<li style="animation-delay:${i * .06}s">${esc(t)}</li>`).join('');
 function slideHTML(k) {
   const m = cur, ttl = `<div class="sl-title">${ic(SL[k][1])} ${SL[k][0]}</div>`;
   if (k === 0) return `<div class="sl-hero"><div class="big-ico" style="--c:${MI[m.id][1]}">${ic(MI[m.id][0])}</div><div>${ttl}<h2>${esc(m.t)}</h2><p class="intro">${esc(m.s)}</p></div></div>
     <div class="goals">${m.goals.map((g, i) => `<div style="animation-delay:${.1 + i * .07}s">${ic('check')}<span>${esc(g)}</span></div>`).join('')}</div>`;
-  if (k === 1) return `${ttl}<h2>Aturan yang perlu dikenal</h2><div class="cards">${m.reg.map(([a, b], i) => {
-    const d = docForReg(a), has = d && BY[d];
-    return `<div class="card click" data-reg="${i}" tabindex="0" style="animation-delay:${i * .07}s"><div class="k">${ic('scale')}${esc(a)}<span class="case-more">${ic('ext')}</span></div><p>${esc(b)}</p>${has ? `<div class="acts"><a class="chip" href="${docLink(d)}" target="_blank" rel="noopener">${ic('ext')}Buka PDF</a><a class="chip" href="#tanya?doc=${d}">${ic('chat')}Tanya isinya</a></div>` : ''}</div>`;
-  }).join('')}</div>`;
-  if (k === 2) return `${ttl}<h2>Tiga hal inti</h2><div class="cards">${m.core.map((t, i) => `<div class="card click" data-core="${i}" tabindex="0" style="animation-delay:${i * .08}s"><div class="k"><span class="numc">${i + 1}</span><span class="case-more">${ic('ext')}</span></div><p style="font-size:1rem">${esc(t)}</p></div>`).join('')}</div>
-    <div class="takeaway">${ic('star')}<span>${esc(m.take)}</span></div>`;
+  if (k === 1) { mdKind = 'reg'; const R = KREG[m.id] || []; return `${ttl}<h2>Aturan yang perlu dikenal</h2><p class="intro">Pilih aturan di kiri. Di kanan: aturan itu mengatur apa, poin pentingnya, dan apa yang harus dilakukan pengelola kawasan.</p>
+    <div class="md">${mdList(m.reg.map(([a], i) => [a, (R[i] || {}).what || m.reg[i][1]]), 'scale')}<div class="md-panel" id="mdP">${regPanel(mdIdx.reg[m.id] || 0)}</div></div>`; }
+  if (k === 2) { mdKind = 'core'; const C = KCORE[m.id] || []; return `${ttl}<h2>Konsep inti dan indikatornya</h2><p class="intro">Pilih konsep di kiri. Di kanan: artinya, mengapa penting, cara menerapkan, dan indikator untuk mengukurnya.</p>
+    <div class="md">${mdList(C.map(c => [c.t, c.s]), 'num')}<div class="md-panel" id="mdP">${corePanel(mdIdx.core[m.id] || 0)}</div></div>
+    <div class="takeaway">${ic('star')}<span>${esc(m.take)}</span></div>`; }
   if (k === 3) {
     const items = flat.filter(f => modFor(f.gi, f.ii) === m.id);
     return `${ttl}<h2>Bagaimana kondisi kawasan Anda?</h2><p class="intro">Pilih kondisi yang paling mirip dengan kawasan Anda saat ini. Jawaban tersimpan dan ikut dihitung di <a href="#cek">Self Assessment lengkap</a>.</p>
@@ -272,24 +304,6 @@ function caseDetail(c) {
   <div class="dsec refl"><h3>${ic('chat')} Pertanyaan refleksi</h3><p>${esc(c.ask)}</p><textarea id="reflIn" rows="3" placeholder="Tulis jawaban singkat untuk kawasan Anda. Tersimpan di perangkat ini.">${esc(REFL[key] || '')}</textarea></div>
   <div class="dsrc">${c.src.length ? c.src.map(([d, p]) => `<a class="chip" href="${docLink(d, p)}" target="_blank" rel="noopener">${ic('ext')}${esc(docName(d))}, hlm. ${p}</a>`).join('') : '<span class="note">Contoh umum, tanpa dokumen sumber di perpustakaan.</span>'}${c.src[0] ? `<a class="chip" href="#tanya?doc=${c.src[0][0]}">${ic('chat')}Tanya dokumen ini</a>` : ''}</div>`);
   $('reflIn').oninput = e => { REFL[key] = e.target.value; store.set('refl', REFL); };
-}
-function regDetail([a, b]) {
-  const d = docForReg(a), doc = d && BY[d];
-  const qs = doc ? [`Apa isi pokok ${doc.short}?`, `Apa kewajiban pengelola kawasan industri dalam ${doc.short}?`, `Apa sanksi atau batas waktu dalam ${doc.short}?`] : [];
-  showDetail(`<div class="dhead"><span class="mico" style="background:var(--g)">${ic('scale')}</span><div><span class="badge">Regulasi · Modul ${cur.id}</span><h2 id="dTitle">${esc(a)}</h2>${doc ? `<span class="sub">${esc(doc.type)} · ${doc.year} · ${esc(doc.issuer)}</span>` : ''}</div></div>
-  <p class="dlead">${esc(b)}</p>
-  ${doc ? `<div class="dsec"><h3>${ic('book')} Ringkasan dokumen</h3><p>${esc(doc.summary)}</p><p class="note">${esc(doc.title)} · ${doc.pages} halaman · ${mb(doc.bytes)}</p></div>
-  <div class="dsec"><h3>${ic('chat')} Tanyakan isinya</h3><div class="sug" style="padding:0">${qs.map(q => `<a class="chip" href="#tanya?q=${encodeURIComponent(q)}&doc=${d}">${esc(q)}</a>`).join('')}</div></div>
-  <div class="dsrc"><a class="btn sm" href="${doc.url}" target="_blank" rel="noopener">${ic('ext')}Buka PDF</a><a class="btn ghost sm" href="${doc.url}" download="${esc(doc.file)}">${ic('download')}Unduh</a></div>` : '<p class="note">Dokumen ini belum ada di perpustakaan. Cari salinan resminya di situs JDIH instansi penerbit.</p>'}`);
-}
-function coreDetail(t, i) {
-  const terms = GLOSSARY.filter(([g]) => new RegExp('\\b' + g.split(' (')[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i').test(t + ' ' + cur.s));
-  const q = cur.quiz.find(x => tokens(x[0] + ' ' + x[1][x[2]]).some(w => tokens(t).includes(w) && w.length > 4));
-  showDetail(`<div class="dhead" style="--c:${MI[cur.id][1]}"><span class="numc" style="--c:${MI[cur.id][1]};width:48px;height:48px;font-size:1.2rem">${i + 1}</span><div><span class="badge">Konsep inti · Modul ${cur.id}</span><h2 id="dTitle">${esc(cur.t)}</h2></div></div>
-  <p class="dlead">${esc(t)}</p>
-  ${terms.length ? `<div class="dsec"><h3>${ic('tag')} Istilah terkait</h3>${terms.slice(0, 4).map(([g, d]) => `<p><b>${esc(g)}</b>: ${esc(d)}</p>`).join('')}</div>` : ''}
-  ${q ? `<div class="dsec"><h3>${ic('test')} Cek pemahaman</h3><p><b>${esc(q[0])}</b></p><details><summary>Lihat jawaban</summary><p>${esc(q[1][q[2]])}. ${esc(q[3])}</p></details></div>` : ''}
-  <div class="dsrc"><a class="chip" href="#tanya?q=${encodeURIComponent(t.split('.')[0])}">${ic('search')}Cari di dokumen</a></div>`);
 }
 
 $('drawerX').onclick = () => { $('drawer').hidden = true; };

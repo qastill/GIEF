@@ -21,7 +21,7 @@ Halaman pendukung:
 | Pustaka | 28 dokumen dengan filter kategori, tombol Unduh/Buka/Tanya, dan tab Istilah |
 | Tanya | Tanya isi dokumen dalam bentuk obrolan: FAQ terverifikasi, jawaban AI (jika aktif), dan kutipan per halaman |
 
-Kode: `index.html` (kerangka), `assets/app.js` (logika), `assets/app.css`, `assets/modules.js` (isi modul, latihan, butir self assessment), `assets/tests.js` (bank soal pre/post-test), `assets/quizmore.js` (soal tambahan dan petunjuk kuis modul), `assets/cases.js` (studi kasus bersumber dokumen), `assets/content.js` (FAQ, istilah), `assets/search.js` (pencarian). File asli `Platform Pembelajaran GIEF.html` dibiarkan apa adanya.
+Kode: `index.html` (kerangka), `assets/app.js` (logika), `assets/app.css`, `assets/modules.js` (isi modul, latihan, butir self assessment), `assets/tests.js` (bank soal pre/post-test), `assets/quizmore.js` (soal tambahan dan petunjuk kuis modul), `assets/cases.js` (studi kasus bersumber dokumen), `assets/knowledge.js` (penjelasan tiap regulasi dan konsep inti beserta indikator, rumus, acuan skor, dan halaman sumber), `assets/content.js` (FAQ, istilah), `assets/search.js` (pencarian). File asli `Platform Pembelajaran GIEF.html` dibiarkan apa adanya.
 
 Progres, skor tes, penilaian kawasan, dan riwayat pertanyaan hanya tersimpan di peramban pengguna (localStorage).
 
