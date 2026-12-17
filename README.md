@@ -9,8 +9,8 @@ Alur belajar 4 langkah, satu layar per tampilan:
 | Langkah | Isi |
 |---|---|
 | 1. Pre-test | 14 soal (2 per modul), diklasifikasi per modul, aspek GIEF, dan jenis soal (Konsep, Aturan, Terapan). Tiap soal punya petunjuk dan pembahasan. Hasil menunjukkan modul yang perlu diutamakan |
-| 2. Modul 1-7 | 7 slide per modul: Kenali, Aturan (tertaut ke PDF), Konsep, Lakukan, Studi kasus, Latihan hitung, Kuis. Ada laci "Bacaan" berisi dokumen terkait |
-| 3. Cek kawasan | 17 butir di 4 aspek, satu butir per layar dengan kartu nilai 3/2/1. Hasil: radar 4 aspek, skor indikatif, daftar prioritas yang menunjuk ke modul, tombol salin hasil |
+| 2. Modul 1-7 | 7 slide per modul: Pengantar, Regulasi, Konsep inti, Self Assessment (butir terkait modul + langkah perbaikan), Studi kasus, Latihan hitung, Kuis 10 soal dengan petunjuk. Kartu regulasi, konsep, dan studi kasus bisa diklik untuk halaman detail. Ada laci "Bacaan" berisi dokumen terkait |
+| 3. Self Assessment | 17 butir di 4 aspek, satu butir per layar dengan kartu nilai 3/2/1. Hasil: radar 4 aspek, skor indikatif, daftar prioritas yang menunjuk ke modul, tombol salin hasil |
 | 4. Post-test | Soal yang sama dengan pre-test, lalu dibandingkan |
 
 Halaman pendukung:
@@ -21,7 +21,7 @@ Halaman pendukung:
 | Pustaka | 28 dokumen dengan filter kategori, tombol Unduh/Buka/Tanya, dan tab Istilah |
 | Tanya | Tanya isi dokumen dalam bentuk obrolan: FAQ terverifikasi, jawaban AI (jika aktif), dan kutipan per halaman |
 
-Kode: `index.html` (kerangka), `assets/app.js` (logika), `assets/app.css`, `assets/modules.js` (isi modul, latihan, butir cek kawasan), `assets/tests.js` (bank soal), `assets/content.js` (FAQ, istilah), `assets/search.js` (pencarian). File asli `Platform Pembelajaran GIEF.html` dibiarkan apa adanya.
+Kode: `index.html` (kerangka), `assets/app.js` (logika), `assets/app.css`, `assets/modules.js` (isi modul, latihan, butir self assessment), `assets/tests.js` (bank soal pre/post-test), `assets/quizmore.js` (soal tambahan dan petunjuk kuis modul), `assets/cases.js` (studi kasus bersumber dokumen), `assets/content.js` (FAQ, istilah), `assets/search.js` (pencarian). File asli `Platform Pembelajaran GIEF.html` dibiarkan apa adanya.
 
 Progres, skor tes, penilaian kawasan, dan riwayat pertanyaan hanya tersimpan di peramban pengguna (localStorage).
 

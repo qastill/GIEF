@@ -1,7 +1,11 @@
 import { $, esc, fmt, M, TOOLS, SA } from './modules.js';
 import { FAQ, GLOSSARY, REG_MAP, SUGGEST } from './content.js';
 import { TEST, TYPES } from './tests.js';
+import { extendQuiz } from './quizmore.js';
+import { CASES } from './cases.js';
 import { tokens, buildIndex, search, snippet, highlightTerms } from './search.js';
+
+extendQuiz(M);
 
 /* ---------- ikon ---------- */
 const P = {
@@ -101,9 +105,8 @@ const libReady = fetch('data/library.json').then(r => r.json()).then(j => {
 }).catch(() => LIB);
 
 /* ---------- navigasi ---------- */
-const NAV = [['beranda', 'home', 'Beranda'], ['tes', 'test', 'Tes', 1], ['modul', 'book', 'Modul', 2], ['cek', 'target', 'Cek kawasan', 3, 'Cek'], ['pustaka', 'folder', 'Pustaka'], ['tanya', 'chat', 'Tanya']];
-const narrow = matchMedia('(max-width: 760px)').matches;
-$('nav').innerHTML = NAV.map(([h, i, t, s, sh]) => `<a href="#${h}" data-v="${h}" aria-label="${t}">${ic(i)}<span>${narrow && sh ? sh : t}</span></a>`).join('');
+const NAV = [['beranda', 'home', 'Beranda'], ['tes', 'test', 'Tes', 1], ['modul', 'book', 'Modul', 2], ['cek', 'target', 'Self Assessment', 3, 'Asesmen'], ['pustaka', 'folder', 'Pustaka'], ['tanya', 'chat', 'Tanya']];
+$('nav').innerHTML = NAV.map(([h, i, t, s, sh]) => `<a href="#${h}" data-v="${h}" aria-label="${t}">${ic(i)}<span class="nl">${t}</span><span class="ns">${sh || t}</span></a>`).join('');
 fillIcons();
 
 /* ---------- beranda ---------- */
@@ -136,11 +139,11 @@ function renderHome() {
   const steps = [
     ['pre', '#tes/pre', 'test', 'Pre-test', '14 soal, 7 menit', !!TR.pre, TR.pre ? Math.round(TR.pre.pct * 100) + '%' : ''],
     ['modul', '#modul', 'book', 'Modul', '7 modul bergambar', modsDone() === 7, modsDone() ? modsDone() + '/7' : ''],
-    ['cek', '#cek', 'target', 'Cek kawasan', '17 butir, 4 aspek', saCount() >= SA_ALL, saCount() ? Math.round(saCount() / SA_ALL * 100) + '%' : ''],
+    ['cek', '#cek', 'target', 'Self Assessment', 'Nilai kawasan Anda', saCount() >= SA_ALL, saCount() ? Math.round(saCount() / SA_ALL * 100) + '%' : ''],
     ['post', '#tes/post', 'star', 'Post-test', 'Lihat kemajuan', !!TR.post, TR.post ? Math.round(TR.post.pct * 100) + '%' : ''],
   ];
   $('journey').innerHTML = steps.map(([k, h, i, t, s, d, b]) => `<li class="${d ? 'done' : ''}${k === n ? ' now' : ''}"><a href="${h}"><span class="dot">${ic(d ? 'check' : i)}${b ? `<small>${b}</small>` : ''}</span><b>${t}</b><span>${s}</span></a></li>`).join('');
-  const L = { pre: ['Mulai pre-test', '#tes/pre'], modul: [modsDone() ? 'Lanjutkan modul' : 'Mulai belajar', '#modul'], cek: ['Cek kawasan Anda', '#cek'], post: ['Ikuti post-test', '#tes/post'], done: ['Lihat hasil belajar', '#tes'] }[n];
+  const L = { pre: ['Mulai pre-test', '#tes/pre'], modul: [modsDone() ? 'Lanjutkan modul' : 'Mulai belajar', '#modul'], cek: ['Mulai Self Assessment', '#cek'], post: ['Ikuti post-test', '#tes/post'], done: ['Lihat hasil belajar', '#tes'] }[n];
   $('homeNext').innerHTML = `${ic('play')}${L[0]}`; $('homeNext').href = L[1];
 }
 
@@ -154,7 +157,7 @@ function renderMods() {
 }
 
 /* ---------- detail modul: 7 slide ---------- */
-const SL = [['Kenali', 'play'], ['Aturan', 'scale'], ['Konsep', 'bulb'], ['Lakukan', 'flag'], ['Studi kasus', 'globe'], ['Latihan', 'calc'], ['Kuis', 'test']];
+const SL = [['Pengantar', 'play'], ['Regulasi', 'scale'], ['Konsep inti', 'bulb'], ['Self Assessment', 'target'], ['Studi kasus', 'globe'], ['Latihan hitung', 'calc'], ['Kuis', 'test']];
 let cur = null, si = 0, qz = null;
 function openM(id, s = 0) {
   cur = M.find(m => m.id === id); const c = MI[id][1];
@@ -178,6 +181,16 @@ function go(n, dir = 1) {
   el.parentElement.scrollTop = 0;
   history.replaceState(null, '', `#m${cur.id}/${si + 1}`);
 }
+$('slide').addEventListener('click', e => {
+  if (e.target.closest('a')) return;
+  const cs = e.target.closest('[data-case]'), rg = e.target.closest('[data-reg]'), co = e.target.closest('[data-core]');
+  if (cs) return caseDetail(CASES[cur.id][+cs.dataset.case]);
+  if (rg) return regDetail(cur.reg[+rg.dataset.reg]);
+  if (co) return coreDetail(cur.core[+co.dataset.core], +co.dataset.core);
+  const b = e.target.closest('.saq .vopt'); if (!b) return; const q = b.closest('.saq');
+  SV[q.dataset.k] = +b.dataset.v; store.set('sa', SV);
+  q.querySelectorAll('.vopt').forEach(x => x.classList.toggle('sel', x === b)); toast('Tersimpan di Self Assessment');
+});
 $('slidebar').addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(+b.dataset.k, +b.dataset.k > si ? 1 : -1); });
 $('sPrev').onclick = () => go(si - 1, -1);
 $('sNext').onclick = () => { if (si === 6) location.hash = 'modul'; else go(si + 1, 1); };
@@ -192,15 +205,20 @@ function slideHTML(k) {
     <div class="goals">${m.goals.map((g, i) => `<div style="animation-delay:${.1 + i * .07}s">${ic('check')}<span>${esc(g)}</span></div>`).join('')}</div>`;
   if (k === 1) return `${ttl}<h2>Aturan yang perlu dikenal</h2><div class="cards">${m.reg.map(([a, b], i) => {
     const d = docForReg(a), has = d && BY[d];
-    return `<div class="card" style="animation-delay:${i * .07}s"><div class="k">${ic('scale')}${esc(a)}</div><p>${esc(b)}</p>${has ? `<div class="acts"><a class="chip" href="${docLink(d)}" target="_blank" rel="noopener">${ic('ext')}Buka PDF</a><a class="chip" href="#tanya?doc=${d}">${ic('chat')}Tanya isinya</a></div>` : ''}</div>`;
+    return `<div class="card click" data-reg="${i}" tabindex="0" style="animation-delay:${i * .07}s"><div class="k">${ic('scale')}${esc(a)}<span class="case-more">${ic('ext')}</span></div><p>${esc(b)}</p>${has ? `<div class="acts"><a class="chip" href="${docLink(d)}" target="_blank" rel="noopener">${ic('ext')}Buka PDF</a><a class="chip" href="#tanya?doc=${d}">${ic('chat')}Tanya isinya</a></div>` : ''}</div>`;
   }).join('')}</div>`;
-  if (k === 2) return `${ttl}<h2>Tiga hal inti</h2><div class="cards">${m.core.map((t, i) => `<div class="card" style="animation-delay:${i * .08}s"><div class="k"><span class="numc">${i + 1}</span></div><p style="font-size:1rem">${esc(t)}</p></div>`).join('')}</div>
+  if (k === 2) return `${ttl}<h2>Tiga hal inti</h2><div class="cards">${m.core.map((t, i) => `<div class="card click" data-core="${i}" tabindex="0" style="animation-delay:${i * .08}s"><div class="k"><span class="numc">${i + 1}</span><span class="case-more">${ic('ext')}</span></div><p style="font-size:1rem">${esc(t)}</p></div>`).join('')}</div>
     <div class="takeaway">${ic('star')}<span>${esc(m.take)}</span></div>`;
-  if (k === 3) return `${ttl}<h2>Apa yang bisa dilakukan pengelola</h2><div class="steps3">
-    <div class="col"><h3>${ic('target')} Nilai dulu</h3><ul>${lst(m.assess)}</ul></div>
-    <div class="col c2" style="animation-delay:.08s"><h3>${ic('bolt')} Cepat dan murah</h3><ul>${lst(m.quick)}</ul></div>
-    <div class="col c3" style="animation-delay:.16s"><h3>${ic('building')} Investasi</h3><ul>${lst(m.invest)}</ul></div></div>`;
-  if (k === 4) return `${ttl}<h2>Belajar dari kawasan lain</h2><div class="cards">${m.cases.map(([a, b], i) => `<div class="card" style="animation-delay:${i * .08}s"><div class="k">${ic('globe')}${esc(a)}</div><p>${esc(b)}</p></div>`).join('')}</div>`;
+  if (k === 3) {
+    const items = flat.filter(f => modFor(f.gi, f.ii) === m.id);
+    return `${ttl}<h2>Bagaimana kondisi kawasan Anda?</h2><p class="intro">Pilih kondisi yang paling mirip dengan kawasan Anda saat ini. Jawaban tersimpan dan ikut dihitung di <a href="#cek">Self Assessment lengkap</a>.</p>
+    <div class="sagrid">${items.map((f, i) => `<div class="saq" data-k="${f.k}" style="animation-delay:${i * .06}s"><div class="saq-h"><b>${esc(f.x[0])}</b><span class="badge gray">${ic(ASP[f.a][0])} ${f.a}</span></div><div class="saopts">${[[3, f.x[1]], [2, f.x[2]], [1, f.x[3]]].map(([n, t]) => `<button class="vopt v${n}${SV[f.k] === n ? ' sel' : ''}" data-v="${n}"><span class="h"><i>${n}</i>${LV[n]}</span><span>${esc(t)}</span></button>`).join('')}</div></div>`).join('')}</div>
+    <h3 class="sa-sub">${ic('flag')} Langkah perbaikan</h3><div class="steps3">
+    <div class="col"><h3>${ic('report')} Data yang dikumpulkan</h3><ul>${lst(m.assess)}</ul></div>
+    <div class="col c2" style="animation-delay:.08s"><h3>${ic('bolt')} Perbaikan cepat, biaya rendah</h3><ul>${lst(m.quick)}</ul></div>
+    <div class="col c3" style="animation-delay:.16s"><h3>${ic('building')} Investasi jangka panjang</h3><ul>${lst(m.invest)}</ul></div></div>`;
+  }
+  if (k === 4) { const cs = CASES[m.id] || []; return `${ttl}<h2>Belajar dari kawasan lain</h2><p class="intro">Klik kartu untuk melihat apa yang dilakukan, hasilnya, pelajarannya, dan sumber dokumennya.</p><div class="cases">${cs.map((c, i) => `<button class="case" data-case="${i}" style="animation-delay:${i * .07}s"><div class="case-top"><span class="badge ${c.tag === 'Indonesia' ? '' : c.umum ? 'gray' : 'sand'}">${ic(c.tag === 'Indonesia' ? 'flag' : c.tag === 'Kebijakan' ? 'scale' : 'globe')} ${esc(c.tag)}</span><span class="case-more">${ic('ext')}</span></div>${c.kpi[0] ? `<div class="case-kpi">${esc(c.kpi[0][0])}</div><div class="case-kpil">${esc(c.kpi[0][1])}</div>` : ''}<b>${esc(c.t)}</b><span class="sub" style="font-size:.8rem">${ic('map')} ${esc(c.p)}</span><p>${esc(c.sum)}</p><span class="case-cta">Lihat detail ${ic('right')}</span></button>`).join('')}</div>`; }
   if (k === 5) return `${ttl}<h2>Coba sendiri</h2>${TOOLS[m.tool].html}`;
   return `${ttl}<div id="quizBox"></div>`;
 }
@@ -210,16 +228,17 @@ function quiz() {
   if (qz.i >= m.quiz.length) {
     const p = PROG[m.id]; const best = Math.max(p.q ?? 0, qz.s); p.q = best; store.set('prog', PROG);
     const nx = M.find(x => x.id > m.id && !modDone(x.id)) || M.find(x => !modDone(x.id));
-    box.innerHTML = `<div class="sl-hero"><div>${ring(qz.s / m.quiz.length, MI[m.id][1], 120, qz.s + '/' + m.quiz.length)}</div><div><h2>${qz.s === m.quiz.length ? 'Sempurna!' : qz.s ? 'Bagus, modul selesai' : 'Modul selesai, coba ulangi kuisnya'}</h2><p class="intro">${esc(m.take)}</p><div class="cta" style="margin-top:16px">${nx ? `<a class="btn" href="#m${nx.id}">${ic('play')}Modul ${nx.id}: ${esc(MI[nx.id][2])}</a>` : `<a class="btn" href="#cek">${ic('target')}Lanjut cek kawasan</a>`}<button class="btn ghost" id="qAgain">${ic('refresh')}Ulangi kuis</button></div></div></div>`;
+    box.innerHTML = `<div class="sl-hero"><div>${ring(qz.s / m.quiz.length, MI[m.id][1], 120, qz.s + '/' + m.quiz.length)}</div><div><h2>${qz.s === m.quiz.length ? 'Sempurna!' : qz.s ? 'Bagus, modul selesai' : 'Modul selesai, coba ulangi kuisnya'}</h2><p class="intro">${esc(m.take)}</p><div class="cta" style="margin-top:16px">${nx ? `<a class="btn" href="#m${nx.id}">${ic('play')}Modul ${nx.id}: ${esc(MI[nx.id][2])}</a>` : `<a class="btn" href="#cek">${ic('target')}Lanjut ke Self Assessment</a>`}<button class="btn ghost" id="qAgain">${ic('refresh')}Ulangi kuis</button></div></div></div>`;
     box.querySelector('.ring').style.cssText = 'width:120px;height:120px';
     animRings(box); if (qz.s === m.quiz.length) confetti();
     $('qAgain').onclick = () => { qz = { i: 0, s: 0 }; quiz(); };
-    if (!nx) toast('Semua modul selesai. Lanjut ke cek kawasan.');
+    if (!nx) toast('Semua modul selesai. Lanjut ke Self Assessment.');
     return;
   }
-  const [q, o, a, w] = m.quiz[qz.i];
+  const [q, o, a, w, h] = m.quiz[qz.i];
   box.innerHTML = `<div class="qtop"><div class="qdots">${m.quiz.map((_, k) => `<i class="${k < qz.i ? (qz.r?.[k] ? 'ok' : 'no') : k === qz.i ? 'cur' : ''}"></i>`).join('')}</div><b>${qz.i + 1}/${m.quiz.length}</b></div>
-   <h3 style="font-size:1.3rem;margin-bottom:14px">${esc(q)}</h3><div class="opts">${o.map((t, k) => `<button class="opt" data-k="${k}"><span class="l">${'ABC'[k]}</span>${esc(t)}</button>`).join('')}</div><div id="qWhy"></div>`;
+   <h3 style="font-size:1.3rem;margin-bottom:14px">${esc(q)}</h3><div class="opts">${o.map((t, k) => `<button class="opt" data-k="${k}"><span class="l">${'ABC'[k]}</span>${esc(t)}</button>`).join('')}</div><div id="qHint"></div><div id="qWhy">${h ? `<div class="qfoot"><button class="hint-btn" id="qH">${ic('bulb')}Petunjuk</button></div>` : ''}</div>`;
+  if ($('qH')) $('qH').onclick = () => { $('qHint').innerHTML = `<div class="hint">${ic('bulb')}<span>${esc(h)}</span></div>`; $('qH').remove(); };
   box.querySelector('.opts').onclick = e => {
     const b = e.target.closest('.opt'); if (!b) return; const k = +b.dataset.k, ok = k === a;
     const os = box.querySelector('.opts'); os.classList.add('lock'); b.classList.add(ok ? 'ok' : 'no'); os.children[a].classList.add('ok');
@@ -235,6 +254,44 @@ function openDrawer() {
     $('drawer').hidden = false;
   });
 }
+/* ---------- halaman detail ---------- */
+const REFL = store.get('refl', {});
+function showDetail(html) { $('detailBody').innerHTML = html; fillIcons($('detailBody')); $('detail').hidden = false; $('detail').querySelector('.modal-in').scrollTop = 0; $('detailX').focus({ preventScroll: true }); }
+function hideDetail() { $('detail').hidden = true; }
+$('detailX').onclick = hideDetail;
+$('detail').onclick = e => { if (e.target.id === 'detail') hideDetail(); };
+addEventListener('keydown', e => { if (e.key === 'Escape') { hideDetail(); $('drawer').hidden = true; } });
+const sec = (i, t, arr) => arr?.length ? `<div class="dsec"><h3>${ic(i)} ${t}</h3><ul>${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
+function caseDetail(c) {
+  const key = cur.id + ':' + c.t;
+  showDetail(`<div class="dhead" style="--c:${MI[cur.id][1]}"><span class="mico" style="background:${MI[cur.id][1]}">${ic(c.tag === 'Indonesia' ? 'flag' : 'globe')}</span><div><span class="badge ${c.umum ? 'gray' : ''}">${esc(c.tag)} · Modul ${cur.id}</span><h2 id="dTitle">${esc(c.t)}</h2><span class="sub">${ic('map')} ${esc(c.p)}</span></div></div>
+  <p class="dlead">${esc(c.sum)}</p>
+  ${c.kpi.length ? `<div class="dkpi">${c.kpi.map(([v, l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div>` : ''}
+  <div class="dgrid2">${sec('flag', 'Yang dilakukan', c.did)}${sec('star', 'Hasilnya', c.res)}</div>
+  ${sec('bulb', 'Pelajaran untuk kawasan Anda', c.les)}
+  <div class="dsec refl"><h3>${ic('chat')} Pertanyaan refleksi</h3><p>${esc(c.ask)}</p><textarea id="reflIn" rows="3" placeholder="Tulis jawaban singkat untuk kawasan Anda. Tersimpan di perangkat ini.">${esc(REFL[key] || '')}</textarea></div>
+  <div class="dsrc">${c.src.length ? c.src.map(([d, p]) => `<a class="chip" href="${docLink(d, p)}" target="_blank" rel="noopener">${ic('ext')}${esc(docName(d))}, hlm. ${p}</a>`).join('') : '<span class="note">Contoh umum, tanpa dokumen sumber di perpustakaan.</span>'}${c.src[0] ? `<a class="chip" href="#tanya?doc=${c.src[0][0]}">${ic('chat')}Tanya dokumen ini</a>` : ''}</div>`);
+  $('reflIn').oninput = e => { REFL[key] = e.target.value; store.set('refl', REFL); };
+}
+function regDetail([a, b]) {
+  const d = docForReg(a), doc = d && BY[d];
+  const qs = doc ? [`Apa isi pokok ${doc.short}?`, `Apa kewajiban pengelola kawasan industri dalam ${doc.short}?`, `Apa sanksi atau batas waktu dalam ${doc.short}?`] : [];
+  showDetail(`<div class="dhead"><span class="mico" style="background:var(--g)">${ic('scale')}</span><div><span class="badge">Regulasi · Modul ${cur.id}</span><h2 id="dTitle">${esc(a)}</h2>${doc ? `<span class="sub">${esc(doc.type)} · ${doc.year} · ${esc(doc.issuer)}</span>` : ''}</div></div>
+  <p class="dlead">${esc(b)}</p>
+  ${doc ? `<div class="dsec"><h3>${ic('book')} Ringkasan dokumen</h3><p>${esc(doc.summary)}</p><p class="note">${esc(doc.title)} · ${doc.pages} halaman · ${mb(doc.bytes)}</p></div>
+  <div class="dsec"><h3>${ic('chat')} Tanyakan isinya</h3><div class="sug" style="padding:0">${qs.map(q => `<a class="chip" href="#tanya?q=${encodeURIComponent(q)}&doc=${d}">${esc(q)}</a>`).join('')}</div></div>
+  <div class="dsrc"><a class="btn sm" href="${doc.url}" target="_blank" rel="noopener">${ic('ext')}Buka PDF</a><a class="btn ghost sm" href="${doc.url}" download="${esc(doc.file)}">${ic('download')}Unduh</a></div>` : '<p class="note">Dokumen ini belum ada di perpustakaan. Cari salinan resminya di situs JDIH instansi penerbit.</p>'}`);
+}
+function coreDetail(t, i) {
+  const terms = GLOSSARY.filter(([g]) => new RegExp('\\b' + g.split(' (')[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i').test(t + ' ' + cur.s));
+  const q = cur.quiz.find(x => tokens(x[0] + ' ' + x[1][x[2]]).some(w => tokens(t).includes(w) && w.length > 4));
+  showDetail(`<div class="dhead" style="--c:${MI[cur.id][1]}"><span class="numc" style="--c:${MI[cur.id][1]};width:48px;height:48px;font-size:1.2rem">${i + 1}</span><div><span class="badge">Konsep inti · Modul ${cur.id}</span><h2 id="dTitle">${esc(cur.t)}</h2></div></div>
+  <p class="dlead">${esc(t)}</p>
+  ${terms.length ? `<div class="dsec"><h3>${ic('tag')} Istilah terkait</h3>${terms.slice(0, 4).map(([g, d]) => `<p><b>${esc(g)}</b>: ${esc(d)}</p>`).join('')}</div>` : ''}
+  ${q ? `<div class="dsec"><h3>${ic('test')} Cek pemahaman</h3><p><b>${esc(q[0])}</b></p><details><summary>Lihat jawaban</summary><p>${esc(q[1][q[2]])}. ${esc(q[3])}</p></details></div>` : ''}
+  <div class="dsrc"><a class="chip" href="#tanya?q=${encodeURIComponent(t.split('.')[0])}">${ic('search')}Cari di dokumen</a></div>`);
+}
+
 $('drawerX').onclick = () => { $('drawer').hidden = true; };
 $('drawer').onclick = e => { if (e.target.id === 'drawer') $('drawer').hidden = true; };
 
@@ -246,7 +303,7 @@ function tesHub() {
     return `<div class="hcard ${k}"><div class="ill">${ic(i)}</div><div><span class="step-pill">${k === 'pre' ? 'Langkah 1' : 'Langkah 4'}</span><h2>${t}</h2><p class="sub">${d}</p></div>${r ? `<div class="score">${Math.round(r.pct * 100)}%</div>` : ''}<div class="cta">${r ? `<a class="btn ghost" href="#tes/${k}/hasil">${ic('report')}Lihat hasil</a>` : ''}<a class="btn${k === 'post' && !TR.pre ? ' ghost' : ''}" href="#tes/${k}">${ic(r ? 'refresh' : 'play')}${r ? 'Ulangi' : 'Mulai'}</a></div></div>`;
   };
   $('tesBox').innerHTML = `<div class="vhead"><div><h2>Tes pemahaman</h2><p class="sub">Soal yang sama di awal dan akhir, supaya kemajuan Anda terlihat.</p></div></div>
-  <div class="hub">${card('pre', 'Pre-test', 'Sebelum belajar. Tidak apa-apa salah: hasilnya menunjukkan modul yang perlu Anda utamakan.', 'test')}${card('post', 'Post-test', 'Setelah modul dan cek kawasan. Hasilnya dibandingkan dengan pre-test.', 'star')}</div>
+  <div class="hub">${card('pre', 'Pre-test', 'Sebelum belajar. Tidak apa-apa salah: hasilnya menunjukkan modul yang perlu Anda utamakan.', 'test')}${card('post', 'Post-test', 'Setelah modul dan Self Assessment. Hasilnya dibandingkan dengan pre-test.', 'star')}</div>
   <div class="howto">${Object.entries(TYPES).map(([k, [t, d]]) => `<div>${ic(k === 'konsep' ? 'bulb' : k === 'aturan' ? 'scale' : 'calc')}<div><b>${t}</b> · ${TEST.filter(x => x.t === k).length} soal<br><span class="sub">${d}</span></div></div>`).join('')}</div>
   <div class="howto" style="margin-top:10px"><div>${ic('test')}<div><b>14 soal</b>, 2 per modul</div></div><div>${ic('bulb')}<div><b>Petunjuk</b> tersedia di tiap soal</div></div><div>${ic('check')}<div><b>Pembahasan</b> langsung setelah menjawab</div></div></div>`;
 }
@@ -297,17 +354,17 @@ function tesResult(kind) {
   animRings($('tesBox')); animBars($('tesBox'));
 }
 
-/* ---------- cek kawasan ---------- */
+/* ---------- self assessment ---------- */
 const flat = SA.flatMap(([a, it], gi) => it.map((x, ii) => ({ a, gi, ii, k: gi + '_' + ii, x })));
 let ci = 0;
 function modFor(gi, ii) { const q = SA[gi][1][ii][0]; if (/air/i.test(q)) return 3; if (/sampah/i.test(q)) return 4; if (/RTH/.test(q)) return 5; if (/terbarukan|efisiensi/i.test(q)) return 2; if (/RKL|emisi/i.test(q)) return 6; if (gi >= 2) return 7; return 1; }
 const LV = { 3: 'Sudah baik', 2: 'Sebagian', 1: 'Belum' };
 function cekIntro() {
   const n = saCount();
-  $('cekBox').innerHTML = `<div class="cek-intro"><div><span class="step-pill">Langkah 3 dari 4</span><h2 style="font-size:clamp(1.6rem,3vw,2.3rem)">Cek kawasan Anda</h2><p class="sub" style="margin-top:8px">Nilai kondisi kawasan Anda sendiri. Hasilnya langsung menunjukkan aspek terkuat, celah terbesar, dan modul yang perlu dipelajari.</p>
+  $('cekBox').innerHTML = `<div class="cek-intro"><div><span class="step-pill">Langkah 3 dari 4</span><h2 style="font-size:clamp(1.6rem,3vw,2.3rem)">Self Assessment kawasan</h2><p class="sub" style="margin-top:8px">Nilai sendiri kondisi kawasan Anda di 4 aspek GIEF. Hasilnya langsung menunjukkan aspek terkuat, celah terbesar, dan modul yang perlu dipelajari.</p>
     <div class="how3">${[['Baca butir', 'Satu kondisi per layar, 17 butir.'], ['Pilih kondisi', 'Ketuk kartu yang paling sesuai.'], ['Lihat peta celah', 'Radar 4 aspek dan daftar prioritas.']].map(([a, b], i) => `<div style="animation-delay:${i * .08}s"><span class="numc">${i + 1}</span><div><b>${a}</b><br><span class="sub" style="font-size:.86rem">${b}</span></div></div>`).join('')}</div>
     <div class="legend">${[3, 2, 1].map(v => `<span class="lv v${v}"><i>${v}</i>${LV[v]}</span>`).join('')}</div>
-    <div class="cta"><button class="btn big" id="cGo">${ic('play')}${n ? (n >= SA_ALL ? 'Ubah jawaban' : `Lanjutkan (${n}/${SA_ALL})`) : 'Mulai cek'}</button>${n ? `<a class="btn ghost" href="#cek/hasil">${ic('report')}Lihat hasil</a>` : ''}</div>
+    <div class="cta"><button class="btn big" id="cGo">${ic('play')}${n ? (n >= SA_ALL ? 'Ubah jawaban' : `Lanjutkan (${n}/${SA_ALL})`) : 'Mulai Self Assessment'}</button>${n ? `<a class="btn ghost" href="#cek/hasil">${ic('report')}Lihat hasil</a>` : ''}</div>
     <p class="note">Ini penilaian mandiri untuk belajar, bukan penilaian akreditasi resmi. Jawaban tersimpan di perangkat ini.</p></div>
     <div class="asp-ill">${SA.map(([a, it], i) => `<div style="--c:${ASP[a][1]};animation-delay:${i * .08}s"><span class="mico" style="background:${ASP[a][1]}">${ic(ASP[a][0])}</span><b>${a}</b><span>${it.length} butir · ${it.filter((_, ii) => SV[i + '_' + ii]).length} terisi</span><div class="bar"><i data-w="${it.filter((_, ii) => SV[i + '_' + ii]).length / it.length * 100}%" style="width:0;background:${ASP[a][1]}"></i></div></div>`).join('')}</div></div>`;
   animBars($('cekBox'));
@@ -348,14 +405,14 @@ function cekResult() {
   const pr = flat.filter(f => SV[f.k] && SV[f.k] < 3).sort((a, b) => SV[a.k] - SV[b.k]);
   const best = [...as].filter(a => a[2]).sort((a, b) => b[1] - a[1])[0], worst = [...as].filter(a => a[2]).sort((a, b) => a[1] - b[1])[0];
   const L = 2 * Math.PI * 76;
-  $('cekBox').innerHTML = `<div class="vhead"><div><span class="step-pill">Hasil cek kawasan</span><h2>Peta celah kawasan Anda</h2><p class="sub">${n < SA_ALL ? `${n} dari ${SA_ALL} butir terisi. ` : ''}Terkuat: <b>${best[0]}</b>. Perlu perhatian: <b>${worst[0]}</b>.</p></div>
+  $('cekBox').innerHTML = `<div class="vhead"><div><span class="step-pill">Hasil Self Assessment</span><h2>Peta celah kawasan Anda</h2><p class="sub">${n < SA_ALL ? `${n} dari ${SA_ALL} butir terisi. ` : ''}Terkuat: <b>${best[0]}</b>. Perlu perhatian: <b>${worst[0]}</b>.</p></div>
    <div class="cta"><button class="btn ghost sm" id="cCopy">${ic('copy')}Salin hasil</button><a class="btn ghost sm" href="#cek">${ic('refresh')}Ubah jawaban</a><a class="btn sm" href="#tes/post">${ic('star')}Post-test</a></div></div>
   <div class="cres"><div class="radar">${radar(as.map(([a, v]) => [a, v]))}<div style="display:flex;align-items:center;gap:12px;justify-content:center;margin-top:-4px"><svg class="bigring" viewBox="0 0 180 180" style="width:86px;height:86px"><circle class="bg" cx="90" cy="90" r="76"/><circle class="fg" cx="90" cy="90" r="76" stroke-dasharray="${L}" stroke-dashoffset="${L}" data-off="${L * (1 - tot)}"/><text class="v" x="90" y="90">${Math.round(tot * 100)}</text></svg><div><b>Skor indikatif</b><br><span class="sub" style="font-size:.82rem">dari 100, rata-rata semua butir</span></div></div></div>
    <div class="rgrid"><div class="rbox"><h3>${ic('target')} Per aspek</h3>${as.map(([a, v, c, t]) => `<div class="brow" style="grid-template-columns:150px 1fr 44px"><span>${ic(ASP[a][0])} ${a}</span><div class="bar"><i data-w="${v * 100}%" style="width:0;background:${ASP[a][1]}"></i></div><b>${Math.round(v * 100)}%</b></div>`).join('')}</div>
    <div class="rbox" style="animation-delay:.1s"><h3>${ic('flag')} Prioritas perbaikan <span class="badge gray" style="margin-left:auto">${pr.length} butir</span></h3>${pr.length ? `<div class="prio">${pr.map(f => `<a href="#m${modFor(f.gi, f.ii)}"><span class="lv v${SV[f.k]}"><i>${SV[f.k]}</i></span><span><b>${esc(f.x[0])}</b><br><span class="sub" style="font-size:.78rem">Target: ${esc(f.x[1])}</span></span><span class="go">Modul ${modFor(f.gi, f.ii)} ${ic('right')}</span></a>`).join('')}</div>` : `<p class="sub">Semua butir yang diisi sudah bernilai 3. ${ic('star')}</p>`}</div></div></div>`;
   animRings($('cekBox')); animBars($('cekBox'));
   $('cCopy').onclick = async () => {
-    const txt = `HASIL CEK KAWASAN GIEF (indikatif)\nSkor: ${Math.round(tot * 100)}/100\n\n` + as.map(([a, v]) => `${a}: ${Math.round(v * 100)}%`).join('\n') + '\n\nPrioritas:\n' + pr.map((f, i) => `${i + 1}. [${f.a}] ${f.x[0]} (nilai ${SV[f.k]}). Target: ${f.x[1]}. Pelajari Modul ${modFor(f.gi, f.ii)}.`).join('\n');
+    const txt = `HASIL SELF ASSESSMENT GIEF (indikatif)\nSkor: ${Math.round(tot * 100)}/100\n\n` + as.map(([a, v]) => `${a}: ${Math.round(v * 100)}%`).join('\n') + '\n\nPrioritas:\n' + pr.map((f, i) => `${i + 1}. [${f.a}] ${f.x[0]} (nilai ${SV[f.k]}). Target: ${f.x[1]}. Pelajari Modul ${modFor(f.gi, f.ii)}.`).join('\n');
     try { await navigator.clipboard.writeText(txt); toast('Hasil tersalin'); } catch { toast('Gagal menyalin'); }
   };
 }
@@ -475,7 +532,7 @@ function route() {
   document.querySelectorAll('.view').forEach(s => { s.hidden = s.id !== 'v-' + v; });
   const navV = mm ? 'modul' : v;
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.v === navV));
-  $('drawer').hidden = true;
+  $('drawer').hidden = true; hideDetail();
   if (mm) { const id = +mm[1]; const s = Math.max(1, Math.min(7, +parts[1] || 1)) - 1; if (cur?.id !== id || !$('slide').innerHTML) openM(id, s); else if (s !== si) go(s, s > si ? 1 : -1); }
   if (v === 'beranda') renderHome();
   if (v === 'modul') renderMods();
@@ -483,7 +540,7 @@ function route() {
   if (v === 'cek') { if (parts[1] === 'hasil') cekResult(); else cekIntro(); }
   if (v === 'pustaka') { libTab(params.get('tab')); if (params.get('doc')) { lcat = ''; $('lq').value = ''; } renderLib(params.get('doc')); }
   if (v === 'tanya') openTanya(params);
-  document.title = { beranda: 'GIEF: Platform Belajar Kawasan Industri Hijau', tes: 'Tes · GIEF', modul: 'Modul · GIEF', detail: `Modul ${mm?.[1]} · GIEF`, cek: 'Cek kawasan · GIEF', pustaka: 'Perpustakaan · GIEF', tanya: 'Tanya dokumen · GIEF' }[v];
+  document.title = { beranda: 'GIEF: Platform Belajar Kawasan Industri Hijau', tes: 'Tes · GIEF', modul: 'Modul · GIEF', detail: `Modul ${mm?.[1]} · GIEF`, cek: 'Self Assessment · GIEF', pustaka: 'Perpustakaan · GIEF', tanya: 'Tanya dokumen · GIEF' }[v];
   if (v !== 'detail') $('v-' + v).scrollTop = 0;
 }
 addEventListener('hashchange', route);
