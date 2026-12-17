@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GIEF: Platform Belajar Kawasan Industri Hijau</title>
+<meta name="description" content="Belajar Green Industrial Estate Framework langkah demi langkah: pre-test, 7 modul, cek kawasan, post-test, perpustakaan dokumen, dan tanya isi dokumen.">
+<meta name="theme-color" content="#0e4d3a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#beranda" aria-label="Beranda GIEF"><b>GIEF</b><span>Kawasan Industri Hijau</span></a>
+  <nav id="nav" aria-label="Navigasi utama"></nav>
+</header>
+
+<main id="app">
+
+<!-- BERANDA -->
+<section class="view" id="v-beranda">
+  <div class="home">
+    <div class="home-l">
+      <span class="eyebrow">Pelatihan GIEF</span>
+      <h1>Kawasan industri hijau, <em>langkah demi langkah</em></h1>
+      <p class="lead">Ukur pemahaman, belajar, nilai kawasan Anda, lalu ukur lagi.</p>
+      <div class="cta"><a class="btn big" id="homeNext" href="#tes/pre"></a><a class="btn ghost" href="#tanya"><i data-i="chat"></i>Tanya dokumen</a></div>
+      <ol class="journey" id="journey"></ol>
+    </div>
+    <div class="home-r">
+      <div class="map" id="map"></div>
+      <div class="minis">
+        <a href="#modul"><i data-i="book"></i><b>7</b><span>modul</span></a>
+        <a href="#pustaka"><i data-i="folder"></i><b class="nDocs">28</b><span>dokumen</span></a>
+        <a href="#tanya"><i data-i="search"></i><b class="nPages">3.169</b><span>halaman bisa ditanya</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TES -->
+<section class="view" id="v-tes" hidden><div class="wrap" id="tesBox"></div></section>
+
+<!-- MODUL -->
+<section class="view" id="v-modul" hidden>
+  <div class="wrap">
+    <div class="vhead"><div><span class="step-pill">Langkah 2 dari 4</span><h2>Pilih modul</h2></div><p class="sub">Tiap modul: 7 slide singkat, latihan, dan kuis.</p></div>
+    <div class="mtiles" id="mtiles"></div>
+  </div>
+</section>
+
+<!-- DETAIL MODUL -->
+<section class="view" id="v-detail" hidden>
+  <div class="wrap">
+    <div class="mdhead" id="mdhead"></div>
+    <div class="slidebar" id="slidebar" role="tablist"></div>
+    <div class="stage"><article class="slide" id="slide"></article></div>
+    <div class="snav"><button class="btn ghost" id="sPrev"><i data-i="left"></i>Sebelumnya</button><span id="sCount"></span><button class="btn" id="sNext">Lanjut<i data-i="right"></i></button></div>
+  </div>
+  <div class="drawer" id="drawer" hidden><div class="drawer-in"><div class="drawer-h"><b>Bacaan modul ini</b><button class="icon-btn" id="drawerX" aria-label="Tutup"><i data-i="x"></i></button></div><div id="drawerList"></div></div></div>
+</section>
+
+<!-- CEK KAWASAN -->
+<section class="view" id="v-cek" hidden><div class="wrap" id="cekBox"></div></section>
+
+<!-- PUSTAKA -->
+<section class="view" id="v-pustaka" hidden>
+  <div class="wrap">
+    <div class="vhead"><div><h2>Perpustakaan</h2></div>
+      <div class="seg" role="tablist"><button id="tabDoc" class="on"><i data-i="folder"></i>Dokumen</button><button id="tabTerm"><i data-i="tag"></i>Istilah</button></div></div>
+    <div id="pDoc">
+      <div class="pbar"><label class="sbox"><i data-i="search"></i><input id="lq" type="search" placeholder="Cari dokumen" aria-label="Cari dokumen"></label><div class="cats" id="lcats"></div></div>
+      <div class="dgrid" id="lout"></div>
+    </div>
+    <div id="pTerm" hidden>
+      <div class="pbar"><label class="sbox"><i data-i="search"></i><input id="gq" type="search" placeholder="Cari istilah" aria-label="Cari istilah"></label></div>
+      <div class="glist" id="glist"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TANYA -->
+<section class="view" id="v-tanya" hidden>
+  <div class="wrap chat">
+    <div class="chat-empty" id="chatEmpty">
+      <div class="bubble-ic"><i data-i="chat"></i></div>
+      <h2>Tanya isi dokumen</h2>
+      <p class="sub">Jawaban diambil dari <b class="nDocs">28</b> dokumen, lengkap dengan halaman sumbernya.</p>
+    </div>
+    <div class="thread" id="thread"></div>
+    <form class="ask" id="qform">
+      <div class="ask-row"><input id="qin" type="search" autocomplete="off" maxlength="600" placeholder="Tulis pertanyaan…" aria-label="Pertanyaan"><button class="btn round" type="submit" aria-label="Kirim"><i data-i="send"></i></button></div>
+      <div class="ask-opt"><select id="qdoc" aria-label="Batasi ke dokumen"><option value="">Semua dokumen</option></select><span class="aistat" id="aistat"><i></i><span>…</span></span></div>
+      <div class="sug" id="qsug"></div>
+    </form>
+  </div>
+</section>
+
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>
